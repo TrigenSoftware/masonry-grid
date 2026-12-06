@@ -30,8 +30,15 @@ package
 build
 .astro
 .svelte-kit
+storybook-static
 website/public/sandboxes
 
 # Env files
 .env
 .env.local
+
+# Staff
+.vite*
+.codex
+.claude
+.agents
