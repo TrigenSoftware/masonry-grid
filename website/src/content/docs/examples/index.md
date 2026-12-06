@@ -1,6 +1,9 @@
 ---
 title: List of all examples
-description: Interactive examples showcasing Masonry Grid features
+description: 'Interactive examples of regular, balanced and spanned masonry grids with vanilla JavaScript, React, Preact, Svelte, SolidJS and Nanoviews.'
+head:
+  - tag: title
+    content: 'Masonry grid examples for JS, React, Svelte and more ⭐️ Masonry Grid'
 sidebar:
   order: 0
 ---
