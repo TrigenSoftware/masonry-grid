@@ -97,7 +97,54 @@ export default defineConfig({
       },
       // Social cards of the pages: full titles and their own images in place of the site-wide one above
       routeMiddleware: './src/route-data.ts',
-      plugins: [llmsTxt(), viewTransitions()],
+      plugins: [
+        llmsTxt({
+          description: 'Masonry Grid is a fast, lightweight masonry layout library built on CSS Grid, with packages for vanilla JavaScript, React, Preact, Svelte, SolidJS and Nanoviews.',
+          details: [
+            '- `@masonry-grid/vanilla` has the `RegularMasonryGrid` and `BalancedMasonryGrid` classes for a CSS Grid container. The framework packages wrap them in components: `RegularMasonryGrid`, `BalancedMasonryGrid`, `SpannedMasonryGrid`, `Frame` and `SpannedFrame`.',
+            '- Every frame needs its aspect ratio up front, as the `width` and `height` props of `Frame` or the `--width` and `--height` CSS variables: the layout is computed from the ratios, not from measured heights.',
+            '- `RegularMasonryGrid` keeps the order of the frames. `BalancedMasonryGrid` reorders the frames within rows with the CSS `order` property to make the grid shorter. `SpannedMasonryGrid` is an experimental CSS-only layout that works without JavaScript.'
+          ].join('\n'),
+          // A set per package, for an assistant that works with one framework
+          customSets: [
+            {
+              label: 'Vanilla JavaScript',
+              description: 'the classes of @masonry-grid/vanilla and their examples',
+              paths: ['api/vanilla', 'examples/vanilla-*']
+            },
+            {
+              label: 'React',
+              description: 'the components of @masonry-grid/react and their examples',
+              paths: ['api/react', 'examples/react-*']
+            },
+            {
+              label: 'Preact',
+              description: 'the components of @masonry-grid/preact and their examples',
+              paths: ['api/preact', 'examples/preact-*']
+            },
+            {
+              label: 'Svelte',
+              description: 'the components and the action of @masonry-grid/svelte and their examples',
+              paths: ['api/svelte', 'examples/svelte-*']
+            },
+            {
+              label: 'SolidJS',
+              description: 'the components of @masonry-grid/solid-js and their examples',
+              paths: ['api/solid-js', 'examples/solid-*']
+            },
+            {
+              label: 'Nanoviews',
+              description: 'the components of @masonry-grid/nanoviews and their examples',
+              paths: ['api/nanoviews', 'examples/nanoviews-*']
+            }
+          ],
+          promote: ['index*', 'getting-started*', 'guides/**', 'api/**'],
+          demote: ['examples/**', 'articles/**'],
+          // The abridged set keeps the reference: the articles retell it, and the examples are live previews
+          exclude: ['examples/**', 'articles/**']
+        }),
+        viewTransitions()
+      ],
       sidebar: [
         {
           label: 'Start Here',
