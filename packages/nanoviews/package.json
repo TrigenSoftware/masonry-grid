@@ -1,0 +1,89 @@
+{
+  "name": "@masonry-grid/nanoviews",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "A fast, lightweight, and responsive masonry grid layout library for Nanoviews.",
+  "author": "dangreen",
+  "license": "MIT",
+  "homepage": "https://masonry-grid.js.org",
+  "funding": "https://ko-fi.com/dangreen",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TrigenSoftware/masonry-grid.git",
+    "directory": "packages/nanoviews"
+  },
+  "bugs": {
+    "url": "https://github.com/TrigenSoftware/masonry-grid/issues"
+  },
+  "keywords": [
+    "masonry",
+    "grid",
+    "layout",
+    "masonry-grid",
+    "responsive",
+    "fast",
+    "lightweight",
+    "nanoviews"
+  ],
+  "engines": {
+    "node": ">=16"
+  },
+  "sideEffects": false,
+  "exports": {
+    "./package.json": "./package.json",
+    ".": "./src/index.ts"
+  },
+  "publishConfig": {
+    "exports": {
+      "./package.json": "./package.json",
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    },
+    "directory": "package",
+    "linkDirectory": false
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "clear:package": "del ./package",
+    "clear:dist": "del ./dist",
+    "clear": "del ./package ./dist ./coverage",
+    "prepublishOnly": "run build clear:package clean-publish",
+    "postpublish": "pnpm clear:package",
+    "emitDeclarations": "tsc -p ./tsconfig.build.json --emitDeclarationOnly",
+    "build:dist": "run -p emitDeclarations [ vite build ]",
+    "build": "run clear:dist build:dist",
+    "lint": "oxlint",
+    "format": "oxlint --fix",
+    "test:install-deps": "playwright install chromium",
+    "test:unit": "vitest run --coverage",
+    "test:unit:watch": "vitest watch",
+    "test:size": "size-limit",
+    "test:types": "tsc --noEmit",
+    "test": "run -p lint test:unit test:types"
+  },
+  "peerDependencies": {
+    "nanoviews": ">=1"
+  },
+  "dependencies": {
+    "@masonry-grid/vanilla": "workspace:^"
+  },
+  "devDependencies": {
+    "@nanoviews/testing-library": "^1.2.0",
+    "@size-limit/preset-small-lib": "^14.3.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@vitest/browser": "^5.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "nanoviews": "^1.1.2",
+    "playwright": "^1.65.2",
+    "size-limit": "^14.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

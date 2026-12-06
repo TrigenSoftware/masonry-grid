@@ -5,6 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  '@masonry-grid/nanoviews': workspace:^
   '@masonry-grid/preact': workspace:^
   '@masonry-grid/react': workspace:^
   '@masonry-grid/solid-js': workspace:^
@@ -60,6 +61,54 @@ importers:
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
+
+  packages/nanoviews:
+    dependencies:
+      '@masonry-grid/vanilla':
+        specifier: workspace:^
+        version: link:../vanilla
+    devDependencies:
+      '@nanoviews/testing-library':
+        specifier: ^1.2.0
+        version: 1.2.0(@testing-library/dom@10.4.2)(nanoviews@1.1.2)(vitest@5.1.2)
+      '@size-limit/preset-small-lib':
+        specifier: ^14.3.0
+        version: 14.3.0(size-limit@14.3.0)
+      '@testing-library/dom':
+        specifier: ^10.4.2
+        version: 10.4.2
+      '@testing-library/jest-dom':
+        specifier: ^8.0.0
+        version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2)
+      '@vitest/browser':
+        specifier: ^5.1.2
+        version: 5.1.2(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      '@vitest/browser-playwright':
+        specifier: ^5.1.2
+        version: 5.1.2(playwright@1.65.2)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
+      '@vitest/coverage-v8':
+        specifier: ^5.1.2
+        version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
+      nanoviews:
+        specifier: ^1.1.2
+        version: 1.1.2
+      playwright:
+        specifier: ^1.65.2
+        version: 1.65.2
+      size-limit:
+        specifier: ^14.3.0
+        version: 14.3.0
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.4.1
+        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+    linkDirectory: false
+    publishDirectory: package
 
   packages/preact:
     dependencies:
@@ -341,6 +390,70 @@ importers:
         version: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
     linkDirectory: false
     publishDirectory: package
+
+  sandboxes/nanoviews/balanced:
+    dependencies:
+      '@masonry-grid/nanoviews':
+        specifier: workspace:^
+        version: link:../../../packages/nanoviews
+      nanoviews:
+        specifier: ^1.1.2
+        version: 1.1.2
+    devDependencies:
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.4.1
+        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+
+  sandboxes/nanoviews/regular:
+    dependencies:
+      '@masonry-grid/nanoviews':
+        specifier: workspace:^
+        version: link:../../../packages/nanoviews
+      nanoviews:
+        specifier: ^1.1.2
+        version: 1.1.2
+    devDependencies:
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.4.1
+        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+
+  sandboxes/nanoviews/spanned:
+    dependencies:
+      '@masonry-grid/nanoviews':
+        specifier: workspace:^
+        version: link:../../../packages/nanoviews
+      nanoviews:
+        specifier: ^1.1.2
+        version: 1.1.2
+    devDependencies:
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.4.1
+        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
+
+  sandboxes/nanoviews/unordered-list:
+    dependencies:
+      '@masonry-grid/nanoviews':
+        specifier: workspace:^
+        version: link:../../../packages/nanoviews
+      nanoviews:
+        specifier: ^1.1.2
+        version: 1.1.2
+    devDependencies:
+      typescript:
+        specifier: ^7.0.2
+        version: 7.0.2
+      vite:
+        specifier: ^8.4.1
+        version: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
   sandboxes/preact/balanced:
     dependencies:
@@ -1632,6 +1745,17 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@nanoviews/testing-library@1.2.0':
+    resolution: {integrity: sha512-ZOYHt7g+wiieFhNci3MMhkZo2Sl9y4mItgwfTBmmglF74/R2sUoCQRUKvAoB57BvOYK5TSvyRleOnsPAVuOaaw==}
+    engines: {node: '>=24'}
+    peerDependencies:
+      '@testing-library/dom': '>=7'
+      nanoviews: ^1.1.2
+      vitest: '>=1'
+    peerDependenciesMeta:
+      vitest:
+        optional: true
 
   '@napi-rs/wasm-runtime@1.2.4':
     resolution: {integrity: sha512-AJxoUD2/15ESHbvpcyjU274nsAPLuOtPHCk0vKJM5pj//Fg/B1FXNWjPnXTT9PymCYYiHo4zPj0ZomXBKhoy7g==}
@@ -3073,6 +3197,10 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
+  agera@2.6.0:
+    resolution: {integrity: sha512-5Rm7k2/xwpx4nrVduvQ2z/GkIVMa6LBzse3ed1EOJUQyLhcvaAFX8yhK/zS1KqSPBy64qiHxy75BKqFzXX+vEQ==}
+    engines: {node: '>=24'}
+
   ajv-draft-04@1.0.0:
     resolution: {integrity: sha512-mv00Te6nmYbRp5DCwclxtt7yV/joXJPGS7nM+97GdxvuttCOfgI3K4U25zboyeX0O+myI8ERluxQe5wljMmVIw==}
     peerDependencies:
@@ -4103,6 +4231,10 @@ packages:
   jsonfile@6.2.1:
     resolution: {integrity: sha512-zwOTdL3rFQ/lRdBnntKVOX6k5cKJwEc1HdilT71BWEu7J41gXIB2MRp+vxduPSwZJPWBxEzv4yH1wYLJGUHX4Q==}
 
+  kida@2.5.0:
+    resolution: {integrity: sha512-03dfBC+aNYJAoCRyWAIiftZeSkZiVrxTxfyIxlYXEJ5gqRrsHMhqgNxZyEo9QxWQqPoX5mp36HuGkyzlzRe6fA==}
+    engines: {node: '>=24'}
+
   kleur@4.1.5:
     resolution: {integrity: sha512-o+NO+8WrRiQEE4/7nwRJhN1HWpVmJm511pBHUxPLtp0BUISzlBplORYSmTclCnJvQq2tKu/sgl3xVpkc7ZWuQQ==}
     engines: {node: '>=6'}
@@ -4453,6 +4585,10 @@ packages:
 
   nanospinner@1.2.2:
     resolution: {integrity: sha512-Zt/AmG6qRU3e+WnzGGLuMCEAO/dAu45stNbHY223tUxldaDAeE+FxSPsd9Q+j+paejmm0ZbrNVs5Sraqy3dRxA==}
+
+  nanoviews@1.1.2:
+    resolution: {integrity: sha512-9+puXoIDNg9nAnjXvtUB6m7fOzsbIi21sI8ihEEBQGONKHCG66BTuIoS1jl84HJupQ+jv12tSfCdINudsz+UIQ==}
+    engines: {node: '>=24'}
 
   napi-windows-process-start-time@0.1.0:
     resolution: {integrity: sha512-zHxhzKsIFu3elch3eFw69WEUGc79DFhbc3nD/WEOzWL/pFFLZRW13EHnuO0c+0YjncE5uCaS9ICHxOBXkb6vPw==}
@@ -6539,6 +6675,13 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
 
+  '@nanoviews/testing-library@1.2.0(@testing-library/dom@10.4.2)(nanoviews@1.1.2)(vitest@5.1.2)':
+    dependencies:
+      '@testing-library/dom': 10.4.2
+      nanoviews: 1.1.2
+    optionalDependencies:
+      vitest: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+
   '@napi-rs/wasm-runtime@1.2.4(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)':
     dependencies:
       '@emnapi/core': 1.11.3
@@ -7630,6 +7773,8 @@ snapshots:
       acorn: 8.19.0
 
   acorn@8.19.0: {}
+
+  agera@2.6.0: {}
 
   ajv-draft-04@1.0.0(ajv@8.20.0):
     optionalDependencies:
@@ -8796,6 +8941,10 @@ snapshots:
     optionalDependencies:
       graceful-fs: 4.2.12
 
+  kida@2.5.0:
+    dependencies:
+      agera: 2.6.0
+
   kleur@4.1.5: {}
 
   klona@2.0.6: {}
@@ -9291,6 +9440,11 @@ snapshots:
   nanospinner@1.2.2:
     dependencies:
       picocolors: 1.1.1
+
+  nanoviews@1.1.2:
+    dependencies:
+      csstype: 3.2.4
+      kida: 2.5.0
 
   napi-windows-process-start-time@0.1.0:
     optional: true

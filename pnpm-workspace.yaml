@@ -10,8 +10,11 @@ allowBuilds:
 workspaceConcurrency: 0
 overrides:
   # The sandboxes run on the sources of the packages; StackBlitz installs them with the packages from npm
+  '@masonry-grid/nanoviews': workspace:^
   '@masonry-grid/preact': workspace:^
   '@masonry-grid/react': workspace:^
   '@masonry-grid/solid-js': workspace:^
   '@masonry-grid/svelte': workspace:^
   '@masonry-grid/vanilla': workspace:^
+minimumReleaseAgeExclude:
+  - '@nanoviews/testing-library@1.2.0'
