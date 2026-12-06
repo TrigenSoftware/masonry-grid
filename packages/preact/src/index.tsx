@@ -160,7 +160,7 @@ export function Frame({
         '--height': height,
         'aspectRatio': 'var(--width) / var(--height)',
         ...style
-      } as CSSProperties}
+      }}
       {...props}
     />
   )
@@ -220,7 +220,7 @@ export function SpannedMasonryGrid({
         '--gap': formatUnit(gap),
         '--precision': precision,
         ...style
-      } as CSSProperties}
+      }}
       {...props}
     >
       <div
@@ -276,7 +276,7 @@ export function SpannedFrame({
         '--height': height,
         ...SPANNED_FRAME_STYLE,
         ...style
-      } as CSSProperties}
+      }}
       {...props}
     >
       <div

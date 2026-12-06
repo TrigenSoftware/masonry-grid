@@ -2,8 +2,8 @@ packages:
   - packages/*
   - website
 autoInstallPeers: false
-onlyBuiltDependencies:
-  - esbuild
-  - sharp
-  - simple-git-hooks
-  - svelte-preprocess
+allowBuilds:
+  esbuild: true
+  sharp: true
+  simple-git-hooks: true
+workspaceConcurrency: 0
