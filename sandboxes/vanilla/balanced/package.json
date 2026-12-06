@@ -1,4 +1,5 @@
 {
+  "private": true,
   "scripts": {
     "dev": "serve .",
     "build": "rm -rf dist && mkdir dist && cp index.html dist/"
