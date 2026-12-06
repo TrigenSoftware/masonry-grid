@@ -1,13 +1,15 @@
 {
   "extends": "./tsconfig.build.json",
   "compilerOptions": {
+    "rootDir": "../../",
     "allowJs": true
   },
   "include": [
     "src",
     "test",
     ".storybook/**/*.ts",
-    "*.js"
+    "*.js",
+    "*.ts"
   ],
   "exclude": []
 }

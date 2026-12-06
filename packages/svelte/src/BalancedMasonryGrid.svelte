@@ -1,7 +1,7 @@
 <script lang="ts">
   import { BalancedMasonryGrid as VanillaBalancedMasonryGrid } from '@masonry-grid/vanilla'
+  import type { MasonryGridProps } from './types.js'
   import BaseMasonryGrid from './BaseMasonryGrid.svelte'
-  import type { MasonryGridProps } from './types.js';
 
   interface Props extends MasonryGridProps {}
 

@@ -1,8 +1,6 @@
-import type {
-  JSX,
-  ComponentProps
-} from 'solid-js'
 import {
+  type JSX,
+  type ComponentProps,
   splitProps,
   mergeProps
 } from 'solid-js'
@@ -201,9 +199,9 @@ export interface SpannedMasonryGridProps {
 
 const DEFAULT_SPAN_PRECISION = 10
 const SPANNED_INNER_STYLE: JSX.CSSProperties = {
-  'display': 'grid',
+  display: 'grid',
   'clip-path': 'margin-box',
-  'margin': 'calc(-1 * var(--gap, 0) / 2)',
+  margin: 'calc(-1 * var(--gap, 0) / 2)',
   'grid-template-columns': 'repeat(auto-fill, minmax(var(--frame-width), 1fr))'
 }
 
@@ -262,9 +260,9 @@ export interface SpannedFrameProps extends FrameProps {
 
 const SPANNED_FRAME_STYLE: JSX.CSSProperties = {
   'aspect-ratio': 'var(--width) / var(--height)',
-  'width': '100%',
-  'height': '100%',
-  'position': 'relative',
+  width: '100%',
+  height: '100%',
+  position: 'relative',
   'grid-row': 'span calc(var(--height) / var(--width) * var(--precision))'
 }
 const SPANNED_FRAME_INNER_STYLE: JSX.CSSProperties = {

@@ -65,7 +65,7 @@
         description: 'Span precision for the grid'
       }
     }
-  });
+  })
 
   function createItems(count: number) {
     let aspectRatio: AspectRatio

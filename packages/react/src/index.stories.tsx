@@ -1,5 +1,8 @@
-/* eslint-disable react-hooks/rules-of-hooks */
-import type { Meta, StoryObj } from '@storybook/react'
+/* oxlint-disable react-hooks/rules-of-hooks */
+import type {
+  Meta,
+  StoryObj
+} from '@storybook/react'
 import { useMemo } from 'react'
 import {
   type AspectRatio,

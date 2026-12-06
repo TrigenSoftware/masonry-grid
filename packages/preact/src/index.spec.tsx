@@ -14,7 +14,7 @@ import {
   Frame
 } from './index.js'
 
-describe('@masonry-grid/preact', () => {
+describe('preact', () => {
   afterEach(() => {
     cleanup()
   })
@@ -203,9 +203,9 @@ describe('@masonry-grid/preact', () => {
     it('should pass through className and other props', () => {
       const { container } = render(
         <Frame
+          className='frame-item'
           width={1}
           height={1}
-          className='frame-item'
           data-id='frame-1'
         />
       )

@@ -1,6 +1,7 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
+    "rootDir": "./src",
     "outDir": "dist",
     "jsx": "preserve",
     "jsxImportSource": "solid-js"
@@ -9,6 +10,7 @@
     "src"
   ],
   "exclude": [
+    "**/*.config.ts",
     "**/*.spec.ts",
     "**/*.spec.tsx",
     "**/*.stories.tsx"

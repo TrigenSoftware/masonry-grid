@@ -14,7 +14,7 @@ import {
   Frame
 } from './index.js'
 
-describe('@masonry-grid/solid-js', () => {
+describe('solid-js', () => {
   afterEach(() => {
     cleanup()
   })
@@ -174,7 +174,7 @@ describe('@masonry-grid/solid-js', () => {
           height={1}
           style={{
             'background-color': 'blue',
-            'padding': '10px'
+            padding: '10px'
           }}
         />
       ))

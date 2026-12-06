@@ -2,9 +2,7 @@
   import RegularMasonryGrid from '../src/RegularMasonryGrid.svelte'
   import Frame from '../src/Frame.svelte'
 
-  let {
-    frameWidth = 200
-  } = $props()
+  let { frameWidth = 200 } = $props()
 </script>
 
 <RegularMasonryGrid {frameWidth}>

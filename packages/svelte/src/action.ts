@@ -2,8 +2,8 @@ import type { Action } from 'svelte/action'
 import type { BaseMasonryGrid } from '@masonry-grid/vanilla'
 
 export interface MasonryGridConstructor {
-  new (container: HTMLElement): BaseMasonryGrid
   prototype: BaseMasonryGrid
+  new (container: HTMLElement): BaseMasonryGrid
 }
 
 export interface MasonryGridActionParams {
@@ -31,14 +31,12 @@ export const masonry: Action<HTMLElement, MasonryGridActionParams> = (
 ) => {
   let { type: MasonryGrid, disabled } = params
   let instance: BaseMasonryGrid | null = null
-
-  function init() {
+  const init = () => {
     if (!disabled && !instance) {
       instance = new MasonryGrid(element)
     }
   }
-
-  function destroy() {
+  const destroy = () => {
     if (instance) {
       instance.destroy()
       instance = null

@@ -2,9 +2,7 @@
   import BalancedMasonryGrid from '../src/BalancedMasonryGrid.svelte'
   import Frame from '../src/Frame.svelte'
 
-  let {
-    gap = 10
-  } = $props()
+  let { gap = 10 } = $props()
 </script>
 
 <BalancedMasonryGrid as="ul" {gap}>
