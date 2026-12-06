@@ -10,7 +10,7 @@ sidebar:
 
 ## RegularMasonryGrid
 
-It uses [ResizeObserver](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver) and [MutationObserver](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver) to monitor changes to the container and its items. When a change is detected, it recalculates the layout using aspect ratios defined by `--width` and `--height` CSS variables on each item. Then it applies vertical translations using `transform: translateY()` to pull items up and fill gaps, while maintaining the natural order of items in the DOM. Because of we know the aspect ratios, and translate values are calculated in percentages, resizing the container without changing columns count does not require recalculating the layout.
+It uses [ResizeObserver](https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver) and [MutationObserver](https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver) to monitor changes to the container and its items. When a change is detected, it recalculates the layout using aspect ratios defined by `--width` and `--height` CSS variables on each item. Then it applies vertical translations using `transform: translateY()` to pull items up and fill gaps, while maintaining the natural order of items in the DOM. Because the aspect ratios are known, and translate values are calculated in percentages, resizing the container without changing columns count does not require recalculating the layout.
 
 ```html
 <div class="masonry" style="height: 589.651px;">
@@ -44,7 +44,7 @@ Same as RegularMasonryGrid, plus it reorders items within each row to minimize o
 
 ## SpannedMasonryGrid
 
-Experemental CSS-only masonry layout that based on CSS Grid with `grid-row: span calc(var(--height) / var(--width) * var(--precision))` for each frame. Frames are balanced like in BalancedMasonryGrid.
+Experimental CSS-only masonry layout based on CSS Grid with `grid-row: span calc(var(--height) / var(--width) * var(--precision))` for each frame. Frames are balanced like in BalancedMasonryGrid. [Masonry Grid Goes CSS-Only](/articles/masonry-grid-goes-css-only/) tells how this layout came about.
 
 Pros:
 - No JavaScript required for layout
