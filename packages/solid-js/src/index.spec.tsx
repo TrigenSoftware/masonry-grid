@@ -2,6 +2,7 @@ import {
   describe,
   it,
   expect,
+  vi,
   afterEach
 } from 'vitest'
 import {
@@ -112,6 +113,37 @@ describe('solid-js', () => {
       const gridElement = container.querySelector('div') as HTMLDivElement
 
       expect(gridElement.style.gap).toBe('2rem')
+    })
+
+    it('should init the masonry grid on the container element', () => {
+      const { container } = render(() => (
+        <RegularMasonryGrid>
+          <Frame
+            width={1}
+            height={1}
+          />
+        </RegularMasonryGrid>
+      ))
+      const gridElement = container.firstElementChild as HTMLDivElement
+
+      // The grid appends a marker element to measure the frame width
+      expect(gridElement.children.length).toBe(2)
+    })
+
+    it('should pass the container element to the ref and keep the grid', () => {
+      const ref = vi.fn()
+      const { container } = render(() => (
+        <RegularMasonryGrid ref={ref}>
+          <Frame
+            width={1}
+            height={1}
+          />
+        </RegularMasonryGrid>
+      ))
+      const gridElement = container.firstElementChild as HTMLDivElement
+
+      expect(ref).toHaveBeenCalledWith(gridElement)
+      expect(gridElement.children.length).toBe(2)
     })
   })
 
