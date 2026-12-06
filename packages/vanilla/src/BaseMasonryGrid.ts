@@ -10,12 +10,23 @@ export interface FramePosition {
   width: number
 }
 
+function parseGap(value: string) {
+  const gap = parseFloat(value)
+
+  return isNaN(gap) ? 0 : gap
+}
+
 export abstract class BaseMasonryGrid {
   /**
-   * Grid gap value in pixels.
+   * Grid row gap value in pixels.
    * -1 means that the gap is not calculated or set.
    */
   protected gap = -1
+  /**
+   * Grid column gap value in pixels.
+   * -1 means that the gap is not calculated or set.
+   */
+  protected columnGap = -1
   /**
    * Width of the frame in pixels.
    * -1 means that the width is not calculated or set.
@@ -74,19 +85,18 @@ export abstract class BaseMasonryGrid {
       )
       const frameWidth = getEntryWidth(entries, marker, this.frameWidth)
       let gap = this.gap
+      let columnGap = this.columnGap
 
-      // Refresh gap if it is not set or if the marker width has changed
+      // Refresh gaps if they are not set or if the marker width has changed
       if (gap === -1 || frameWidth !== this.frameWidth) {
-        gap = parseFloat(containerStyle.gap)
-
-        if (isNaN(gap)) {
-          gap = 0
-        }
+        gap = parseGap(containerStyle.rowGap)
+        columnGap = parseGap(containerStyle.columnGap)
       }
 
       // Nothing has changed, stop processing
       if (
         gap === this.gap
+        && columnGap === this.columnGap
         && containerWidth === this.containerWidth
         && frameWidth === this.frameWidth
       ) {
@@ -95,10 +105,11 @@ export abstract class BaseMasonryGrid {
 
       this.containerWidth = containerWidth
       this.frameWidth = frameWidth
+      this.columnGap = columnGap
 
-      // Calculate the number of columns based on the container width, frame width, and gap
+      // Calculate the number of columns based on the container width, frame width, and column gap
       const columnsCount = Math.round(
-        (containerWidth + gap) / (frameWidth + gap)
+        (containerWidth + columnGap) / (frameWidth + columnGap)
       )
 
       // If the number of columns and gap has not changed, just resize the height
