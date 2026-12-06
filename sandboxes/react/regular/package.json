@@ -6,7 +6,7 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@masonry-grid/react": "^1.1.1",
+    "@masonry-grid/react": "^2.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
