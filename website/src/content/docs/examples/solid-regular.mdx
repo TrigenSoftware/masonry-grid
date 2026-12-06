@@ -8,7 +8,12 @@ sidebar:
   order: 17
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components'
+import { Code, Tabs, TabItem } from '@astrojs/starlight/components'
+import source from '../../../../../sandboxes/solid-js/regular/main.tsx?raw'
+
+`RegularMasonryGrid` from `@masonry-grid/solid-js` keeps the frames in their source order: each frame is pulled up to the frame above it, so the columns can end at different heights. Pick it when the order matters, for example in a feed sorted by date. Every `Frame` gets the `width` and `height` of its content, and the grid places the frame by this aspect ratio without waiting for images to load.
+
+Use the controls above the grid to change the number of frames, the minimum frame width (`frameWidth`), the `gap` and the width of the container.
 
 <Tabs syncKey='example-view'>
   <TabItem label='Simple Preview' icon='seti:default'>
@@ -39,3 +44,9 @@ import { Tabs, TabItem } from '@astrojs/starlight/components'
     />
   </TabItem>
 </Tabs>
+
+## Source code
+
+The controls and the random frames come from `controls.tsx`, see the whole example on [GitHub](https://github.com/TrigenSoftware/masonry-grid/tree/main/sandboxes/solid-js/regular).
+
+<Code code={source} lang='tsx' title='main.tsx' />

@@ -8,7 +8,10 @@ sidebar:
   order: 2
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components'
+import { Code, Tabs, TabItem } from '@astrojs/starlight/components'
+import source from '../../../../../sandboxes/vanilla/balanced/index.html?raw'
+
+`BalancedMasonryGrid` from `@masonry-grid/vanilla` turns a plain HTML grid into a masonry layout with one line, `new BalancedMasonryGrid(grid)`. It reorders the frames inside each row with the CSS `order` property to make the grid shorter, the DOM order stays the same. The container is a CSS Grid, each frame sets its aspect ratio with the `--width` and `--height` CSS variables, and the example loads the package from esm.sh, so the page needs no build step. [Prerequisites](/guides/prerequisites/) lists the styles that the container and the frames need. [Balanced vs Regular](/guides/balanced-vs-regular/) compares the two layouts.
 
 <Tabs syncKey='example-view'>
   <TabItem label='Simple Preview' icon='seti:default'>
@@ -39,3 +42,9 @@ import { Tabs, TabItem } from '@astrojs/starlight/components'
     />
   </TabItem>
 </Tabs>
+
+## Source code
+
+The whole example is one HTML file, also on [GitHub](https://github.com/TrigenSoftware/masonry-grid/tree/main/sandboxes/vanilla/balanced).
+
+<Code code={source} lang='html' title='index.html' />

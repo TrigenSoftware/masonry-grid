@@ -30,14 +30,14 @@ const App = component$(() => {
       h1()(
         'Unordered List Masonry Grid - Nanoviews'
       ),
-    p({
-      class: 'description'
-    })(
-      'This example demonstrates using semantic HTML elements (ul/li) with the masonry grid.'
-    ),
+      p({
+        class: 'description'
+      })(
+        'This example demonstrates using semantic HTML elements (ul/li) with the masonry grid.'
+      ),
       Controls(controls),
       BalancedMasonryGrid({
-      as: ul,
+        as: ul,
         class: 'container masonry-list',
         gap: () => Number(controls.$gap()),
         frameWidth: () => Number(controls.$frameWidth()),
@@ -47,7 +47,7 @@ const App = component$(() => {
       })(
         for_($items)(
           ($item, $index) => Frame({
-          as: li,
+            as: li,
             class: 'frame',
             width: () => $item().width,
             height: () => $item().height,

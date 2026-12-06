@@ -8,7 +8,12 @@ sidebar:
   order: 14
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components'
+import { Code, Tabs, TabItem } from '@astrojs/starlight/components'
+import source from '../../../../../sandboxes/svelte/balanced/App.svelte?raw'
+
+`BalancedMasonryGrid` from `@masonry-grid/svelte` reorders the frames inside each row to make the grid shorter and the columns more even. Only the visual order changes, through the CSS `order` property: the DOM order stays the same. [Balanced vs Regular](/guides/balanced-vs-regular/) shows both layouts side by side.
+
+Use the controls above the grid to change the number of frames, the minimum frame width (`frameWidth`), the `gap` and the width of the container.
 
 <Tabs syncKey='example-view'>
   <TabItem label='Simple Preview' icon='seti:default'>
@@ -39,3 +44,9 @@ import { Tabs, TabItem } from '@astrojs/starlight/components'
     />
   </TabItem>
 </Tabs>
+
+## Source code
+
+The controls and the random frames come from `Controls.svelte` and `utils.ts`, see the whole example on [GitHub](https://github.com/TrigenSoftware/masonry-grid/tree/main/sandboxes/svelte/balanced).
+
+<Code code={source} lang='svelte' title='App.svelte' />
