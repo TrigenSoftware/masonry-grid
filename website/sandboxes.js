@@ -1,25 +1,32 @@
-/* eslint-disable */
 import path from 'path'
 import fs from 'fs/promises'
 
-const __dirname = import.meta.dirname
-const sourcePattern = path.join(__dirname, '../sandboxes/*/*/dist')
-const targetRoot = path.join(__dirname, 'public/sandboxes')
+const { dirname } = import.meta
+const sourcePattern = path.join(dirname, '../sandboxes/*/*/dist')
+const targetRoot = path.join(dirname, 'public/sandboxes')
 
 async function moveAllSandboxes() {
-  await fs.rm(targetRoot, { recursive: true, force: true })
+  await fs.rm(targetRoot, {
+    recursive: true,
+    force: true
+  })
 
   for await (const distPath of fs.glob(sourcePattern)) {
     const sandboxPath = path.relative(
-      path.join(__dirname, '../sandboxes'),
+      path.join(dirname, '../sandboxes'),
       distPath.replace(/\/dist$/, '')
     )
     const targetPath = path.join(targetRoot, sandboxPath)
 
-    await fs.mkdir(targetPath, { recursive: true })
-    await fs.cp(distPath, targetPath, { recursive: true, force: true })
+    await fs.mkdir(targetPath, {
+      recursive: true
+    })
+    await fs.cp(distPath, targetPath, {
+      recursive: true,
+      force: true
+    })
 
-    console.log(`Copied ${distPath} -> ${targetPath}`)
+    console.info(`Copied ${distPath} -> ${targetPath}`)
   }
 }
 

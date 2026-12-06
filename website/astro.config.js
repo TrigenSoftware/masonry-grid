@@ -18,9 +18,9 @@ export default defineConfig({
         {
           tag: 'script',
           attrs: {
-            'src': 'https://cloud.umami.is/script.js',
+            src: 'https://cloud.umami.is/script.js',
             'data-website-id': 'cc85009f-3dcf-4cf0-a2e3-f74066dce2e4',
-            'defer': true
+            defer: true
           }
         },
         {
