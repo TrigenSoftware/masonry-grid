@@ -167,7 +167,6 @@ export class BalancedMasonryGrid extends BaseMasonryGrid {
           }
         } else if (i < columnsCount) {
           // Reset first row frames.
-          frame.style.order = String(i)
           frame.style.removeProperty('transform')
           frame.style.removeProperty('order')
           // Calculate the real bottom position of the row.
