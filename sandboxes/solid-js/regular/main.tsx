@@ -1,7 +1,7 @@
 import { createMemo, createSignal, For } from 'solid-js'
 import { render } from 'solid-js/web'
 import {
-  MasonryGrid,
+  RegularMasonryGrid,
   Frame
 } from '@masonry-grid/solid-js'
 import {
@@ -26,7 +26,7 @@ function App() {
 
       <Controls data={controlsData} onChange={setControlsData} />
 
-      <MasonryGrid
+      <RegularMasonryGrid
         class='container'
         gap={gap()}
         frameWidth={frameWidth()}
@@ -44,7 +44,7 @@ function App() {
             </Frame>
           )}
         </For>
-      </MasonryGrid>
+      </RegularMasonryGrid>
     </div>
   )
 }

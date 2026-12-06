@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
-  MasonryGrid,
+  RegularMasonryGrid,
   Frame
 } from '@masonry-grid/react'
 import {
@@ -22,7 +22,7 @@ function App() {
 
       <Controls onChange={setControlsData} data={controlsData} />
 
-      <MasonryGrid
+      <RegularMasonryGrid
         className='container'
         gap={controlsData.gap}
         frameWidth={controlsData.frameWidth}
@@ -39,7 +39,7 @@ function App() {
             {i + 1}
           </Frame>
         ))}
-      </MasonryGrid>
+      </RegularMasonryGrid>
     </div>
   )
 }
