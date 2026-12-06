@@ -13,6 +13,7 @@ import Frame from './Frame.svelte'
 import MasonryGridWithFrames from '../test/MasonryGridWithFrames.svelte'
 import BalancedMasonryGridWithFrames from '../test/BalancedMasonryGridWithFrames.svelte'
 import FrameWithChildren from '../test/FrameWithChildren.svelte'
+import SpannedMasonryGridWithFrames from '../test/SpannedMasonryGridWithFrames.svelte'
 
 describe('svelte', () => {
   afterEach(() => {
@@ -251,6 +252,37 @@ describe('svelte', () => {
 
       expect(contentElement).toBeInTheDocument()
       expect(contentElement?.textContent).toBe('Hello Frame')
+    })
+  })
+
+  describe('SpannedMasonryGrid', () => {
+    it('should set CSS variables for frame width and gap', () => {
+      const { container } = render(SpannedMasonryGridWithFrames, {
+        props: {
+          frameWidth: 100,
+          gap: 10
+        }
+      })
+      const gridElement = container.firstElementChild as HTMLDivElement
+
+      expect(gridElement.style.getPropertyValue('--frame-width')).toBe('100px')
+      expect(gridElement.style.getPropertyValue('--gap')).toBe('10px')
+    })
+
+    it('should fall back to zero gap if gap is not provided', () => {
+      const { container } = render(SpannedMasonryGridWithFrames, {
+        props: {
+          frameWidth: 100
+        }
+      })
+      const frameInnerStyle = getComputedStyle(container.querySelector('b')!.parentElement!)
+
+      expect([
+        frameInnerStyle.top,
+        frameInnerStyle.right,
+        frameInnerStyle.bottom,
+        frameInnerStyle.left
+      ]).toEqual(['0px', '0px', '0px', '0px'])
     })
   })
 

@@ -46,7 +46,7 @@
     return styles
   })
   let innerContainerStyle = $derived.by(() => {
-    let styles = 'position: absolute; inset: calc(var(--gap, 0) / 2);'
+    let styles = 'position: absolute; inset: calc(var(--gap, 0px) / 2);'
 
     if (innerStyle) {
       styles += innerStyle
