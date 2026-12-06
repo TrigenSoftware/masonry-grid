@@ -118,13 +118,13 @@ importers:
     devDependencies:
       '@preact/preset-vite':
         specifier: ^2.10.6
-        version: 2.10.6(@babel/core@7.29.17(supports-color@7.2.0))(preact@10.29.8)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 2.10.6(@babel/core@7.29.17(supports-color@7.2.0))(preact@11.3.0)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@size-limit/preset-small-lib':
         specifier: ^14.3.0
         version: 14.3.0(size-limit@14.3.0)
       '@storybook/preact-vite':
         specifier: ^11.0.2
-        version: 11.0.2(preact@10.29.8)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 11.0.2(preact@11.3.0)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@testing-library/dom':
         specifier: ^10.4.2
         version: 10.4.2
@@ -133,7 +133,7 @@ importers:
         version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2)
       '@testing-library/preact':
         specifier: ^3.2.6
-        version: 3.2.6(preact@10.29.8)
+        version: 3.2.6(preact@11.3.0)
       '@vitest/browser':
         specifier: ^5.1.2
         version: 5.1.2(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
@@ -147,8 +147,8 @@ importers:
         specifier: ^1.65.2
         version: 1.65.2
       preact:
-        specifier: ^10.29.8
-        version: 10.29.8
+        specifier: ^11.0.0
+        version: 11.3.0
       size-limit:
         specifier: ^14.3.0
         version: 14.3.0
@@ -461,12 +461,12 @@ importers:
         specifier: workspace:^
         version: link:../../../packages/preact
       preact:
-        specifier: ^10.29.8
-        version: 10.29.8
+        specifier: ^11.0.0
+        version: 11.3.0
     devDependencies:
       '@preact/preset-vite':
         specifier: ^2.10.6
-        version: 2.10.6(@babel/core@7.29.17(supports-color@7.2.0))(preact@10.29.8)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 2.10.6(@babel/core@7.29.17(supports-color@7.2.0))(preact@11.3.0)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -480,12 +480,12 @@ importers:
         specifier: workspace:^
         version: link:../../../packages/preact
       preact:
-        specifier: ^10.29.8
-        version: 10.29.8
+        specifier: ^11.0.0
+        version: 11.3.0
     devDependencies:
       '@preact/preset-vite':
         specifier: ^2.10.6
-        version: 2.10.6(@babel/core@7.29.17(supports-color@7.2.0))(preact@10.29.8)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 2.10.6(@babel/core@7.29.17(supports-color@7.2.0))(preact@11.3.0)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -499,12 +499,12 @@ importers:
         specifier: workspace:^
         version: link:../../../packages/preact
       preact:
-        specifier: ^10.29.8
-        version: 10.29.8
+        specifier: ^11.0.0
+        version: 11.3.0
     devDependencies:
       '@preact/preset-vite':
         specifier: ^2.10.6
-        version: 2.10.6(@babel/core@7.29.17(supports-color@7.2.0))(preact@10.29.8)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 2.10.6(@babel/core@7.29.17(supports-color@7.2.0))(preact@11.3.0)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -518,12 +518,12 @@ importers:
         specifier: workspace:^
         version: link:../../../packages/preact
       preact:
-        specifier: ^10.29.8
-        version: 10.29.8
+        specifier: ^11.0.0
+        version: 11.3.0
     devDependencies:
       '@preact/preset-vite':
         specifier: ^2.10.6
-        version: 2.10.6(@babel/core@7.29.17(supports-color@7.2.0))(preact@10.29.8)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+        version: 2.10.6(@babel/core@7.29.17(supports-color@7.2.0))(preact@11.3.0)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -4813,10 +4813,10 @@ packages:
     resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
     engines: {node: ^10 || ^12 || >=14}
 
-  preact@10.29.8:
-    resolution: {integrity: sha512-ej2aVZ+vZ8WO7tvlQWRM9N63A0KzF9q4mWJfDUHgYaIofWY9hu74QdnQrjoPMmZi2/nZ5gN0bJCQF49xQqx09Q==}
+  preact@11.3.0:
+    resolution: {integrity: sha512-wVrk8JgYg6prRFvdGssPI+ZDFNKc5sAlihtovQ/9ZiLYgqctQMGCzlXuPUeYuAO7WwjTPLhvsrD+xMrHZqdKfg==}
     peerDependencies:
-      preact-render-to-string: '>=5'
+      preact-render-to-string: '>=6.7.0'
     peerDependenciesMeta:
       preact-render-to-string:
         optional: true
@@ -7088,12 +7088,12 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@preact/preset-vite@2.10.6(@babel/core@7.29.17(supports-color@7.2.0))(preact@10.29.8)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@preact/preset-vite@2.10.6(@babel/core@7.29.17(supports-color@7.2.0))(preact@11.3.0)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@babel/core': 7.29.17(supports-color@7.2.0)
       '@babel/plugin-transform-react-jsx': 7.29.17(@babel/core@7.29.17(supports-color@7.2.0))(supports-color@7.2.0)
       '@babel/plugin-transform-react-jsx-development': 7.29.17(@babel/core@7.29.17(supports-color@7.2.0))(supports-color@7.2.0)
-      '@prefresh/vite': 2.4.12(preact@10.29.8)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@prefresh/vite': 2.4.12(preact@11.3.0)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@rollup/pluginutils': 5.6.0
       babel-plugin-transform-hook-names: 1.0.2(@babel/core@7.29.17(supports-color@7.2.0))
       debug: 4.4.3(supports-color@7.2.0)
@@ -7111,20 +7111,20 @@ snapshots:
     dependencies:
       '@babel/core': 7.29.17(supports-color@7.2.0)
 
-  '@prefresh/core@1.5.11(preact@10.29.8)':
+  '@prefresh/core@1.5.11(preact@11.3.0)':
     dependencies:
-      preact: 10.29.8
+      preact: 11.3.0
 
   '@prefresh/utils@1.2.1': {}
 
-  '@prefresh/vite@2.4.12(preact@10.29.8)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@prefresh/vite@2.4.12(preact@11.3.0)(supports-color@7.2.0)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@babel/core': 7.29.17(supports-color@7.2.0)
       '@prefresh/babel-plugin': 0.5.4(@babel/core@7.29.17(supports-color@7.2.0))
-      '@prefresh/core': 1.5.11(preact@10.29.8)
+      '@prefresh/core': 1.5.11(preact@11.3.0)
       '@prefresh/utils': 1.2.1
       '@rollup/pluginutils': 4.2.1
-      preact: 10.29.8
+      preact: 11.3.0
       vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
     transitivePeerDependencies:
       - supports-color
@@ -7333,17 +7333,17 @@ snapshots:
     dependencies:
       react: 19.3.1
 
-  '@storybook/preact-vite@11.0.2(preact@10.29.8)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@storybook/preact-vite@11.0.2(preact@11.3.0)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@storybook/builder-vite': 11.0.2(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
-      '@storybook/preact': 11.0.2(preact@10.29.8)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
-      preact: 10.29.8
+      '@storybook/preact': 11.0.2(preact@11.3.0)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))
+      preact: 11.3.0
       storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
       vite: 8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)
 
-  '@storybook/preact@11.0.2(preact@10.29.8)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
+  '@storybook/preact@11.0.2(preact@11.3.0)(storybook@11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1))':
     dependencies:
-      preact: 10.29.8
+      preact: 11.3.0
       storybook: 11.0.2(@types/react@19.3.3)(prettier@3.10.2)(react@19.3.1)
       ts-dedent: 2.3.0
 
@@ -7445,10 +7445,10 @@ snapshots:
     optionalDependencies:
       vitest: 5.1.2(@types/node@26.6.11)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(jsdom@31.0.1)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
 
-  '@testing-library/preact@3.2.6(preact@10.29.8)':
+  '@testing-library/preact@3.2.6(preact@11.3.0)':
     dependencies:
       '@testing-library/dom': 10.4.2
-      preact: 10.29.8
+      preact: 11.3.0
 
   '@testing-library/react@16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
@@ -9759,7 +9759,7 @@ snapshots:
       picocolors: 1.1.1
       source-map-js: 1.3.0
 
-  preact@10.29.8: {}
+  preact@11.3.0: {}
 
   presentable-error@0.0.1: {}
 

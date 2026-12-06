@@ -68,7 +68,7 @@
     "storybook": "storybook dev -p 6006 --no-open"
   },
   "peerDependencies": {
-    "preact": "^10.0.0"
+    "preact": "^11.0.0"
   },
   "dependencies": {
     "@masonry-grid/vanilla": "workspace:^"
@@ -84,7 +84,7 @@
     "@vitest/browser-playwright": "^5.1.2",
     "@vitest/coverage-v8": "^5.1.2",
     "playwright": "^1.65.2",
-    "preact": "^10.29.8",
+    "preact": "^11.0.0",
     "size-limit": "^14.3.0",
     "storybook": "^11.0.2",
     "typescript": "^7.0.2",

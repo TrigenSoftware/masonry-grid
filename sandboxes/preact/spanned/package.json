@@ -7,7 +7,7 @@
   },
   "dependencies": {
     "@masonry-grid/preact": "^1.1.1",
-    "preact": "^10.29.8"
+    "preact": "^11.0.0"
   },
   "devDependencies": {
     "@preact/preset-vite": "^2.10.6",
