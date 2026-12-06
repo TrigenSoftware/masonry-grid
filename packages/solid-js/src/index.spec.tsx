@@ -12,7 +12,9 @@ import {
 import {
   RegularMasonryGrid,
   BalancedMasonryGrid,
-  Frame
+  Frame,
+  SpannedMasonryGrid,
+  SpannedFrame
 } from './index.js'
 
 describe('solid-js', () => {
@@ -245,6 +247,29 @@ describe('solid-js', () => {
       const imgElement = container.querySelector('b')
 
       expect(imgElement).toBeInTheDocument()
+    })
+  })
+
+  describe('SpannedMasonryGrid', () => {
+    it('should fall back to zero gap if gap is not provided', () => {
+      const { container } = render(() => (
+        <SpannedMasonryGrid frameWidth={100}>
+          <SpannedFrame
+            width={1}
+            height={1}
+          >
+            <b>Item 1</b>
+          </SpannedFrame>
+        </SpannedMasonryGrid>
+      ))
+      const frameInnerStyle = getComputedStyle(container.querySelector('b')!.parentElement!)
+
+      expect([
+        frameInnerStyle.top,
+        frameInnerStyle.right,
+        frameInnerStyle.bottom,
+        frameInnerStyle.left
+      ]).toEqual(['0px', '0px', '0px', '0px'])
     })
   })
 

@@ -210,7 +210,7 @@ const DEFAULT_SPAN_PRECISION = 10
 const SPANNED_INNER_STYLE: JSX.CSSProperties = {
   display: 'grid',
   'clip-path': 'margin-box',
-  margin: 'calc(-1 * var(--gap, 0) / 2)',
+  margin: 'calc(-1 * var(--gap, 0px) / 2)',
   'grid-template-columns': 'repeat(auto-fill, minmax(var(--frame-width), 1fr))'
 }
 
@@ -276,7 +276,7 @@ const SPANNED_FRAME_STYLE: JSX.CSSProperties = {
 }
 const SPANNED_FRAME_INNER_STYLE: JSX.CSSProperties = {
   position: 'absolute',
-  inset: 'calc(var(--gap, 0) / 2)'
+  inset: 'calc(var(--gap, 0px) / 2)'
 }
 
 export function SpannedFrame<
