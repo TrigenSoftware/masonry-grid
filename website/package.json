@@ -15,10 +15,10 @@
     "url": "https://github.com/TrigenSoftware/masonry-grid/issues"
   },
   "scripts": {
-    "clear": "del ./.astro ./dist",
+    "clear": "del ./.astro ./dist ./public/sandboxes",
     "dev": "astro dev",
-    "build:sandboxes": "cd ../sandboxes && pnpm build && cd ../website && node sandboxes.js",
-    "build": "run build:sandboxes [ astro check ] [ astro build ]",
+    "sandboxes": "node sandboxes.js",
+    "build": "run sandboxes [ astro check ] [ astro build ]",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "eslint --flag v10_config_lookup_from_file"
