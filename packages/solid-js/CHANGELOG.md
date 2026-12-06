@@ -3,6 +3,13 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.2](https://github.com/TrigenSoftware/masonry-grid/compare/solid-js%401.1.1...solid-js%401.1.2) (2026-12-06)
+
+### Bug Fixes
+
+* fill the spanned frame when gap is not set ([#47](https://github.com/TrigenSoftware/masonry-grid/issues/47)) ([13ba935](https://github.com/TrigenSoftware/masonry-grid/commit/13ba9359d37ef6cd2aad30dfd57f890227c9933d))
+* keep the grid when a ref is passed ([#46](https://github.com/TrigenSoftware/masonry-grid/issues/46)) ([ea028e5](https://github.com/TrigenSoftware/masonry-grid/commit/ea028e595be837bb7e9032af7627fbd358c5d9b8))
+
 ## [1.1.1](https://github.com/TrigenSoftware/masonry-grid/compare/solid-js@1.1.0...solid-js@1.1.1) (2025-11-12)
 
 ### Bug Fixes

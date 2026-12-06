@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.0](https://github.com/TrigenSoftware/masonry-grid/compare/react%401.1.1...react%402.0.0) (2026-12-06)
+
+### ⚠ BREAKING CHANGES
+
+* @masonry-grid/react requires React 19.
+  Projects on React 17 or 18 can stay on @masonry-grid/react 1.
+
+### Bug Fixes
+
+* fill the spanned frame when gap is not set ([#47](https://github.com/TrigenSoftware/masonry-grid/issues/47)) ([13ba935](https://github.com/TrigenSoftware/masonry-grid/commit/13ba9359d37ef6cd2aad30dfd57f890227c9933d))
+* pass the ref of the grids to the container element ([#45](https://github.com/TrigenSoftware/masonry-grid/issues/45)) ([ce6c374](https://github.com/TrigenSoftware/masonry-grid/commit/ce6c37490c2450791fb9d9ac41cb7374318c8f58))
+
+### Build System
+
+* require React 19 ([#57](https://github.com/TrigenSoftware/masonry-grid/issues/57)) ([f5998ee](https://github.com/TrigenSoftware/masonry-grid/commit/f5998ee6cf28f58fecdb5aeedfb28367b5da7c3f))
+
 ## [1.1.1](https://github.com/TrigenSoftware/masonry-grid/compare/react@1.1.0...react@1.1.1) (2025-11-12)
 
 ### Bug Fixes
