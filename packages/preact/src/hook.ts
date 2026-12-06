@@ -4,7 +4,7 @@ import {
   useRef
 } from 'preact/hooks'
 
-export interface MansoryGridConstructor {
+export interface MasonryGridConstructor {
   prototype: BaseMasonryGrid
   new (container: HTMLElement): BaseMasonryGrid
 }
@@ -13,7 +13,7 @@ export interface MasonryGridHookProps {
   /**
    * The MasonryGrid constructor to use.
    */
-  type: MansoryGridConstructor
+  type: MasonryGridConstructor
   /**
    * If true, the MasonryGrid will not be initialized.
    */
