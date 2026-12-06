@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [2.0.0](https://github.com/TrigenSoftware/masonry-grid/compare/preact%401.1.2...preact%402.0.0) (2026-12-06)
+
+### ⚠ BREAKING CHANGES
+
+* @masonry-grid/preact requires Preact 11.
+
+### Bug Fixes
+
+* pass the ref of the grids to the container element on Preact 11 ([#71](https://github.com/TrigenSoftware/masonry-grid/issues/71)) ([ee49374](https://github.com/TrigenSoftware/masonry-grid/commit/ee493749f181a45b7568942d3545680a6dd0c5e1)), references [#45](https://github.com/TrigenSoftware/masonry-grid/issues/45)
+
 ## [1.1.2](https://github.com/TrigenSoftware/masonry-grid/compare/preact%401.1.1...preact%401.1.2) (2026-12-06)
 
 ### Bug Fixes
