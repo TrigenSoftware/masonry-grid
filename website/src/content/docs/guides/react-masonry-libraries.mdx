@@ -1,0 +1,90 @@
+---
+title: React Masonry Libraries Compared
+description: 'react-masonry-css, react-responsive-masonry, masonic, react-plock and react-masonry-component next to Masonry Grid: layout, order, server rendering and size.'
+head:
+  - tag: title
+    content: 'React masonry libraries compared: react-masonry-css, masonic and more ⭐️ Masonry Grid'
+sidebar:
+  order: 6
+---
+
+React has several masonry libraries, and they differ less in their API than in how they place the items. Some deal the items into column `div`s, some measure every item and position it absolutely, Masonry Grid places frames in a CSS Grid by their aspect ratios. This decides what a library needs from you, what the server renders and what happens when images load late.
+
+The facts below were checked in December 2026 against the latest version of each package. The sizes are the package with its dependencies, bundled with esbuild without React, minified and compressed with brotli.
+
+## At a Glance
+
+| Library | Layout | Order of items | Needs up front | Server markup | Size | Latest release |
+| --- | --- | --- | --- | --- | --- | --- |
+| [Masonry Grid](/api/react/) | CSS Grid, frames pulled up with `transform` | Source order, or reordered inside rows | Aspect ratio of each frame | Full grid, pulled up after hydration | 2.3 kB | 2.0.0, December 2026 |
+| react-masonry-css | Column `div`s in a flex row | Item *i* in column *i* mod N | Nothing | Full, with the default column count | 1.2 kB | 1.0.16, April 2021 |
+| react-responsive-masonry | Column `div`s in a flex row | Shortest column after measuring | Nothing | Full, items in column *i* mod N | 3.0 kB | 2.9.0, September 2026 |
+| masonic | Measured, absolutely positioned, virtualized | Shortest column | Items as objects | None, it needs a browser | 5.7 kB | 4.1.0, April 2025 |
+| react-plock | CSS Grid of column grids | Item *i* in column *i* mod N, or shortest column | Nothing | Empty until mounted | 0.9 kB | 3.6.1, October 2025 |
+| react-masonry-component | Wrapper of Masonry: measured, absolutely positioned | Shortest column | Nothing | Children in normal flow | 25.6 kB | 6.3.0, July 2021 |
+
+## Column Divs: react-masonry-css and react-responsive-masonry
+
+react-masonry-css deals the children into N column `div`s by index: item 1 goes to column 1, item 2 to column 2, and so on. It measures nothing, so it is small and renders on the server with the default column count, but the columns are not balanced: a column that gets tall items ends far below the others. The column count comes from `breakpointCols`, matched against the window width, not the container.
+
+react-responsive-masonry starts the same way, then measures every item after mount and moves each one to the shortest column. A `ResizeObserver` repeats this when an item changes height, and since 2.9.0 `ResponsiveMasonry` picks the column count from the container width. With `ResponsiveMasonry`, the server renders the column count of the smallest breakpoint, so the grid renders at least twice more after hydration.
+
+In both, every item sits inside its column `div`. The DOM order, which the keyboard and screen readers follow, goes down the first column before the second one.
+
+## Measured and Positioned: masonic and react-masonry-component
+
+masonic renders the cells hidden, reads their heights, then positions every cell absolutely in the shortest column. It is the only library here with virtualization: it renders only the cells near the viewport, which makes it the one for feeds of thousands of items. It needs a browser: on the server it throws because `ResizeObserver` is not defined, and its author says that rendering it on the server does not make sense. Items must be objects, and positions are cached by index, so removing items needs a new positioner.
+
+react-masonry-component wraps [Masonry](/guides/migrating-from-masonry/), which measures items and positions them absolutely, and imagesLoaded, which lays out again as images load. Its last release from 2021 declares React 17 as the newest peer, so npm refuses to install it next to React 19 without `--legacy-peer-deps`. With its dependencies it is the largest library here.
+
+## CSS Grid: react-plock and Masonry Grid
+
+react-plock builds a CSS Grid of column grids and decides in JavaScript which item goes in which column: by index, or by measured height with `useBalancedLayout`. It takes the column count from `matchMedia` in an effect and renders nothing until then, so the server markup is empty. As with column `div`s, the DOM order goes column by column.
+
+Masonry Grid lets the browser place the frames: CSS Grid fills the rows in source order and takes the column count from `grid-template-columns`. Then `RegularMasonryGrid` pulls every frame up to the one above it with `transform: translateY`, and `BalancedMasonryGrid` also reorders frames inside rows with the CSS `order` property to make the grid shorter. The DOM keeps the source order.
+
+Masonry Grid measures no frames: it computes the layout from the aspect ratio that every `Frame` declares with `width` and `height`. So images that load late move nothing, and resizing the container needs no new layout until the column count changes. The server renders the full grid with every frame at its final size, and the frames are pulled up after hydration. `SpannedMasonryGrid` lays out with CSS alone, so its server markup is already the final layout.
+
+The other side of it: every frame needs a known aspect ratio. Masonry Grid fits photos, videos and cards of fixed proportions, not text cards whose height depends on their content.
+
+## Which One to Pick
+
+- **Items with known proportions**, like images from a CMS or an API that returns their size: Masonry Grid.
+- **Thousands of items** in an endless feed: masonic, for its virtualization.
+- **Items of unknown height** with server rendering: react-responsive-masonry.
+- **The smallest bundle**, when the columns need not be even: react-masonry-css.
+- **An existing Masonry setup**: see [Migrating from Masonry](/guides/migrating-from-masonry/).
+
+## From react-masonry-css to Masonry Grid
+
+A grid of photos with react-masonry-css:
+
+```tsx
+import Masonry from 'react-masonry-css'
+
+<Masonry
+  breakpointCols={{ default: 4, 1100: 3, 700: 2 }}
+  className='grid'
+  columnClassName='grid-column'
+>
+  {photos.map(photo => (
+    <img key={photo.id} src={photo.src} alt={photo.alt} />
+  ))}
+</Masonry>
+```
+
+The same grid with Masonry Grid:
+
+```tsx
+import { BalancedMasonryGrid, Frame } from '@masonry-grid/react'
+
+<BalancedMasonryGrid frameWidth={250} gap={10}>
+  {photos.map(photo => (
+    <Frame key={photo.id} width={photo.width} height={photo.height}>
+      <img src={photo.src} alt={photo.alt} />
+    </Frame>
+  ))}
+</BalancedMasonryGrid>
+```
+
+The breakpoints are gone: `frameWidth` is the minimum column width, and the grid fits as many columns as the container allows. Every `Frame` gets the size of its photo, and the CSS for the column `div`s is no longer needed. The content of a frame must not stretch it, [Troubleshooting](/guides/troubleshooting/) shows how.
