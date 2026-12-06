@@ -14,7 +14,7 @@ import MasonryGridWithFrames from '../test/MasonryGridWithFrames.svelte'
 import BalancedMasonryGridWithFrames from '../test/BalancedMasonryGridWithFrames.svelte'
 import FrameWithChildren from '../test/FrameWithChildren.svelte'
 
-describe('@masonry-grid/svelte', () => {
+describe('svelte', () => {
   afterEach(() => {
     cleanup()
   })
@@ -228,9 +228,9 @@ describe('@masonry-grid/svelte', () => {
     it('should pass through class and other props', () => {
       const { container } = render(Frame, {
         props: {
-          'width': 1,
-          'height': 1,
-          'class': 'frame-item',
+          width: 1,
+          height: 1,
+          class: 'frame-item',
           'data-id': 'frame-1'
         }
       })

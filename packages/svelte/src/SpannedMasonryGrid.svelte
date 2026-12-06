@@ -34,7 +34,6 @@
   }
 
   const DEFAULT_SPAN_PRECISION = 10
-
   let {
     as = 'div',
     innerStyle,
@@ -45,7 +44,6 @@
     children,
     ...props
   }: Props = $props()
-
   let containerStyle = $derived.by(() => {
     let styles = `--frame-width: ${formatUnit(frameWidth)}; --gap: ${formatUnit(gap)}; --precision: ${precision};`
 
@@ -55,7 +53,6 @@
 
     return styles
   })
-
   let innerContainerStyle = $derived.by(() => {
     let styles = 'display: grid; clip-path: margin-box; margin: calc(-1 * var(--gap, 0) / 2); grid-template-columns: repeat(auto-fill, minmax(var(--frame-width), 1fr));'
 

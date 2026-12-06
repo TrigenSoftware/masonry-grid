@@ -36,7 +36,6 @@
     children,
     ...props
   }: Props = $props()
-
   let containerStyle = $derived.by(() => {
     let styles = `--width: ${width}; --height: ${height}; aspect-ratio: var(--width) / var(--height); width: 100%; height: 100%; position: relative; grid-row: span calc(var(--height) / var(--width) * var(--precision));`
 
@@ -46,7 +45,6 @@
 
     return styles
   })
-
   let innerContainerStyle = $derived.by(() => {
     let styles = 'position: absolute; inset: calc(var(--gap, 0) / 2);'
 

@@ -13,7 +13,7 @@ import {
   createRandomFrames
 } from '../test/utils.mock.js'
 
-describe('@masonry-grid/vanilla', () => {
+describe('vanilla', () => {
   describe('RegularMasonryGrid', () => {
     let container: HTMLElement
     let grid: RegularMasonryGrid
@@ -67,10 +67,10 @@ describe('@masonry-grid/vanilla', () => {
         container.style.width = '800px'
 
         const frames = createFrames([
-          /* eslint-disable */
+          /* oxlint-disable stylistic-js/array-element-newline */
           [1, 2], [2, 1], [1, 1],
           [1, 1], [1, 2], [1, 1]
-          /* eslint-enable */
+          /* oxlint-enable stylistic-js/array-element-newline */
         ])
 
         container.append(...frames)

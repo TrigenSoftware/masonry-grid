@@ -21,7 +21,7 @@
     "build": "run sandboxes [ astro check ] [ astro build ]",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "eslint --flag v10_config_lookup_from_file"
+    "lint": "oxlint"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.4",

@@ -1,7 +1,7 @@
 import type {
+  JSX,
   ComponentPropsWithRef,
-  CSSProperties,
-  JSX
+  CSSProperties
 } from 'react'
 import {
   RegularMasonryGrid as VanillaRegularMasonryGrid,
@@ -157,7 +157,7 @@ export function Frame({
       style={{
         '--width': width,
         '--height': height,
-        'aspectRatio': 'var(--width) / var(--height)',
+        aspectRatio: 'var(--width) / var(--height)',
         ...style
       } as CSSProperties}
       {...props}

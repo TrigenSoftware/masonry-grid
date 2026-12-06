@@ -1,12 +1,12 @@
+import type { BaseMasonryGrid } from '@masonry-grid/vanilla'
 import {
   createEffect,
   onCleanup
 } from 'solid-js'
-import type { BaseMasonryGrid } from '@masonry-grid/vanilla'
 
 export interface MasonryGridConstructor {
-  new (container: HTMLElement): BaseMasonryGrid
   prototype: BaseMasonryGrid
+  new (container: HTMLElement): BaseMasonryGrid
 }
 
 export interface MasonryGridEffectParams {

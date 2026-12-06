@@ -31,7 +31,6 @@
     children,
     ...props
   }: Props = $props()
-
   let containerStyle = $derived.by(() => {
     let styles = `--width: ${width}; --height: ${height}; aspect-ratio: var(--width) / var(--height);`
 

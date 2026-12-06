@@ -1,7 +1,7 @@
 import type {
+  JSX,
   ComponentProps,
-  CSSProperties,
-  JSX
+  CSSProperties
 } from 'preact'
 import {
   RegularMasonryGrid as VanillaRegularMasonryGrid,
@@ -158,7 +158,7 @@ export function Frame({
       style={{
         '--width': width,
         '--height': height,
-        'aspectRatio': 'var(--width) / var(--height)',
+        aspectRatio: 'var(--width) / var(--height)',
         ...style
       }}
       {...props}
