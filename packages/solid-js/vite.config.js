@@ -1,3 +1,4 @@
+import { isAbsolute } from 'node:path'
 import { defineConfig } from 'vite'
 import { configDefaults } from 'vitest/config'
 import { playwright } from '@vitest/browser-playwright'
@@ -14,11 +15,7 @@ export default defineConfig({
       }
     },
     rolldownOptions: {
-      external: [
-        'solid-js',
-        'solid-js/web',
-        '@masonry-grid/vanilla'
-      ]
+      external: id => !id.startsWith('.') && !isAbsolute(id)
     },
     sourcemap: true,
     emptyOutDir: false
