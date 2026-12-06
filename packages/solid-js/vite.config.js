@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import { configDefaults } from 'vitest/config'
+import { playwright } from '@vitest/browser-playwright'
 import solid from 'vite-plugin-solid'
 
 export default defineConfig({
@@ -12,7 +13,7 @@ export default defineConfig({
         index: './src/index.tsx'
       }
     },
-    rollupOptions: {
+    rolldownOptions: {
       external: [
         'solid-js',
         'solid-js/web',
@@ -26,7 +27,7 @@ export default defineConfig({
     setupFiles: './test/setup.ts',
     browser: {
       enabled: true,
-      provider: 'playwright',
+      provider: playwright(),
       headless: true,
       screenshotFailures: true,
       screenshotDirectory: './__screenshots__',

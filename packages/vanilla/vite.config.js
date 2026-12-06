@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import { configDefaults } from 'vitest/config'
+import { playwright } from '@vitest/browser-playwright'
 
 export default defineConfig({
   build: {
@@ -17,7 +18,7 @@ export default defineConfig({
     setupFiles: '@testing-library/jest-dom/vitest',
     browser: {
       enabled: true,
-      provider: 'playwright',
+      provider: playwright(),
       headless: true,
       screenshotFailures: true,
       screenshotDirectory: './__screenshots__',

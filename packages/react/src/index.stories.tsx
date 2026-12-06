@@ -2,7 +2,7 @@
 import type {
   Meta,
   StoryObj
-} from '@storybook/react'
+} from '@storybook/react-vite'
 import { useMemo } from 'react'
 import {
   type AspectRatio,

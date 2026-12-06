@@ -45,27 +45,35 @@ export default defineConfig({
       sidebar: [
         {
           label: 'Start Here',
-          autogenerate: {
-            directory: 'getting-started'
-          }
+          items: [{
+            autogenerate: {
+              directory: 'getting-started'
+            }
+          }]
         },
         {
           label: 'Guides',
-          autogenerate: {
-            directory: 'guides'
-          }
+          items: [{
+            autogenerate: {
+              directory: 'guides'
+            }
+          }]
         },
         {
           label: 'API Reference',
-          autogenerate: {
-            directory: 'api'
-          }
+          items: [{
+            autogenerate: {
+              directory: 'api'
+            }
+          }]
         },
         {
           label: 'Examples',
-          autogenerate: {
-            directory: 'examples'
-          }
+          items: [{
+            autogenerate: {
+              directory: 'examples'
+            }
+          }]
         }
       ],
       customCss: ['./src/styles/global.css']
