@@ -20,7 +20,9 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components'
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components'
+
+Masonry Grid lays out items of different heights in columns without gaps, the masonry layout of Pinterest. It is built on CSS Grid: the browser places the frames in rows and columns, and Masonry Grid pulls each frame up to the one above it with a transform. The layout is computed from the aspect ratios that the frames declare, not from their measured content, so resizing the container needs no new layout until the number of columns changes. The same grids come as components for React, Preact, Svelte, SolidJS and Nanoviews.
 
 ## Features
 
@@ -40,4 +42,29 @@ import { Card, CardGrid } from '@astrojs/starlight/components'
   <Card title='Frameworks Support' icon='seti:react'>
     First-class support for React, Preact, Svelte, SolidJS, and Nanoviews.
   </Card>
+</CardGrid>
+
+## Learn More
+
+<CardGrid>
+  <LinkCard
+    title='How It Works'
+    description='How the regular, balanced and spanned grids place the frames.'
+    href='/guides/how-it-works/'
+  />
+  <LinkCard
+    title='Balanced vs Regular'
+    description='Which grid to pick: the order of the items or the height of the grid.'
+    href='/guides/balanced-vs-regular/'
+  />
+  <LinkCard
+    title='A 1.4 kB Library That Actually Works'
+    description='Why masonry layouts are hard to build, and how Masonry Grid does it with CSS Grid and transforms.'
+    href='/articles/masonry-grid-a-14-kb-library-that-actually-works/'
+  />
+  <LinkCard
+    title='Masonry Grid Goes CSS-Only'
+    description='An experimental masonry layout without JavaScript, on grid-row spans, and its trade-offs.'
+    href='/articles/masonry-grid-goes-css-only/'
+  />
 </CardGrid>
