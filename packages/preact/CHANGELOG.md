@@ -3,6 +3,12 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.2](https://github.com/TrigenSoftware/masonry-grid/compare/preact%401.1.1...preact%401.1.2) (2026-12-06)
+
+### Bug Fixes
+
+* fill the spanned frame when gap is not set ([#47](https://github.com/TrigenSoftware/masonry-grid/issues/47)) ([13ba935](https://github.com/TrigenSoftware/masonry-grid/commit/13ba9359d37ef6cd2aad30dfd57f890227c9933d))
+
 ## [1.1.1](https://github.com/TrigenSoftware/masonry-grid/compare/preact@1.1.0...preact@1.1.1) (2025-11-12)
 
 ### Bug Fixes
