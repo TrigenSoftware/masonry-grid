@@ -1,7 +1,7 @@
 import type {
   Meta,
   StoryObj
-} from '@storybook/html'
+} from '@storybook/html-vite'
 import {
   createContainer,
   createRandomFrames

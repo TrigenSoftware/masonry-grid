@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite'
 import { configDefaults } from 'vitest/config'
+import { playwright } from '@vitest/browser-playwright'
 import preact from '@preact/preset-vite'
 
 export default defineConfig({
@@ -12,7 +13,7 @@ export default defineConfig({
         index: './src/index.tsx'
       }
     },
-    rollupOptions: {
+    rolldownOptions: {
       external: [
         'preact',
         'preact/jsx-runtime',
@@ -27,7 +28,7 @@ export default defineConfig({
     setupFiles: './test/setup.ts',
     browser: {
       enabled: true,
-      provider: 'playwright',
+      provider: playwright(),
       headless: true,
       screenshotFailures: true,
       screenshotDirectory: './__screenshots__',

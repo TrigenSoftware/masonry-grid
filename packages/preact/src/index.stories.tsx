@@ -2,7 +2,7 @@
 import type {
   Meta,
   StoryObj
-} from '@storybook/preact'
+} from '@storybook/preact-vite'
 import { useMemo } from 'preact/hooks'
 import {
   type AspectRatio,

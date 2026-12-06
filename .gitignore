@@ -8,6 +8,7 @@ coverage
 
 # Test screenshots (created automatically on test failures)
 **/__screenshots__/
+.vitest
 
 # Dependency directory
 node_modules
