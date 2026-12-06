@@ -8,7 +8,12 @@ sidebar:
   order: 3
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components'
+import { Code, Tabs, TabItem } from '@astrojs/starlight/components'
+import source from '../../../../../sandboxes/vanilla/media-query/index.html?raw'
+
+Masonry Grid takes the columns from `grid-template-columns`, so a responsive masonry grid needs only CSS media queries. In this example the minimum column width drops from 150px to 100px and the gap from 10px to 5px on screens narrower than 768px, and `BalancedMasonryGrid` lays out the frames again when the number of columns changes.
+
+Open the example in a new tab and make the window narrower than 768px to see the media query apply.
 
 <Tabs syncKey='example-view'>
   <TabItem label='Simple Preview' icon='seti:default'>
@@ -39,3 +44,9 @@ import { Tabs, TabItem } from '@astrojs/starlight/components'
     />
   </TabItem>
 </Tabs>
+
+## Source code
+
+The whole example is one HTML file, also on [GitHub](https://github.com/TrigenSoftware/masonry-grid/tree/main/sandboxes/vanilla/media-query).
+
+<Code code={source} lang='html' title='index.html' />

@@ -8,7 +8,12 @@ sidebar:
   order: 4
 ---
 
-import { Tabs, TabItem } from '@astrojs/starlight/components'
+import { Code, Tabs, TabItem } from '@astrojs/starlight/components'
+import source from '../../../../../sandboxes/vanilla/infinite-scroll/index.html?raw'
+
+Frames can be added to the grid at any time: `BalancedMasonryGrid` from `@masonry-grid/vanilla` watches the container with a MutationObserver and lays out new frames as they appear. This example appends 56 frames with random aspect ratios each time the loading indicator at the end of the grid scrolls into view, tracked by an IntersectionObserver.
+
+Scroll the preview down to load more frames.
 
 <Tabs syncKey='example-view'>
   <TabItem label='Simple Preview' icon='seti:default'>
@@ -39,3 +44,9 @@ import { Tabs, TabItem } from '@astrojs/starlight/components'
     />
   </TabItem>
 </Tabs>
+
+## Source code
+
+The whole example is one HTML file, also on [GitHub](https://github.com/TrigenSoftware/masonry-grid/tree/main/sandboxes/vanilla/infinite-scroll).
+
+<Code code={source} lang='html' title='index.html' />
