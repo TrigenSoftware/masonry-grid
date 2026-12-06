@@ -1,8 +1,6 @@
-import type {
-  JSX,
-  ComponentProps
-} from 'solid-js'
 import {
+  type JSX,
+  type ComponentProps,
   splitProps,
   mergeProps
 } from 'solid-js'
@@ -79,6 +77,7 @@ function BaseMasonryGrid(
     as: 'div' as const
   }, props)
   const [local, others] = splitProps(merged, [
+    'ref',
     'as',
     'type',
     'disabled',
@@ -86,7 +85,15 @@ function BaseMasonryGrid(
     'gap',
     'style'
   ])
-  const containerRef = useMasonryGrid(local)
+  const setContainer = useMasonryGrid(local)
+  const containerRef = (element: HTMLDivElement) => {
+    setContainer(element)
+
+    // Solid compiles the `ref` prop to a callback
+    if (typeof local.ref === 'function') {
+      local.ref(element)
+    }
+  }
 
   return (
     <Dynamic
@@ -201,9 +208,9 @@ export interface SpannedMasonryGridProps {
 
 const DEFAULT_SPAN_PRECISION = 10
 const SPANNED_INNER_STYLE: JSX.CSSProperties = {
-  'display': 'grid',
+  display: 'grid',
   'clip-path': 'margin-box',
-  'margin': 'calc(-1 * var(--gap, 0) / 2)',
+  margin: 'calc(-1 * var(--gap, 0px) / 2)',
   'grid-template-columns': 'repeat(auto-fill, minmax(var(--frame-width), 1fr))'
 }
 
@@ -262,14 +269,14 @@ export interface SpannedFrameProps extends FrameProps {
 
 const SPANNED_FRAME_STYLE: JSX.CSSProperties = {
   'aspect-ratio': 'var(--width) / var(--height)',
-  'width': '100%',
-  'height': '100%',
-  'position': 'relative',
+  width: '100%',
+  height: '100%',
+  position: 'relative',
   'grid-row': 'span calc(var(--height) / var(--width) * var(--precision))'
 }
 const SPANNED_FRAME_INNER_STYLE: JSX.CSSProperties = {
   position: 'absolute',
-  inset: 'calc(var(--gap, 0) / 2)'
+  inset: 'calc(var(--gap, 0px) / 2)'
 }
 
 export function SpannedFrame<

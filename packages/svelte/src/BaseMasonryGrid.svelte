@@ -1,7 +1,7 @@
 <script lang="ts">
+  import type { BaseMasonryGridProps } from './types.js'
   import { masonry } from './action.js'
   import { formatUnit } from './utils.js'
-  import type { BaseMasonryGridProps } from './types.js';
 
   interface Props extends BaseMasonryGridProps {}
 
@@ -15,7 +15,6 @@
     children,
     ...props
   }: Props = $props()
-
   let containerStyle = $derived.by(() => {
     let styles = 'display: grid; overflow: hidden;'
 

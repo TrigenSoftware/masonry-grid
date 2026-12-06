@@ -1,7 +1,7 @@
 import type {
+  JSX,
   ComponentProps,
-  CSSProperties,
-  JSX
+  CSSProperties
 } from 'preact'
 import {
   RegularMasonryGrid as VanillaRegularMasonryGrid,
@@ -158,9 +158,9 @@ export function Frame({
       style={{
         '--width': width,
         '--height': height,
-        'aspectRatio': 'var(--width) / var(--height)',
+        aspectRatio: 'var(--width) / var(--height)',
         ...style
-      } as CSSProperties}
+      }}
       {...props}
     />
   )
@@ -192,7 +192,7 @@ const DEFAULT_SPAN_PRECISION = 10
 const SPANNED_INNER_STYLE = {
   display: 'grid',
   clipPath: 'margin-box',
-  margin: 'calc(-1 * var(--gap, 0) / 2)',
+  margin: 'calc(-1 * var(--gap, 0px) / 2)',
   gridTemplateColumns: 'repeat(auto-fill, minmax(var(--frame-width), 1fr))'
 }
 
@@ -220,7 +220,7 @@ export function SpannedMasonryGrid({
         '--gap': formatUnit(gap),
         '--precision': precision,
         ...style
-      } as CSSProperties}
+      }}
       {...props}
     >
       <div
@@ -251,7 +251,7 @@ const SPANNED_FRAME_STYLE: CSSProperties = {
 }
 const SPANNED_FRAME_INNER_STYLE: CSSProperties = {
   position: 'absolute',
-  inset: 'calc(var(--gap, 0) / 2)'
+  inset: 'calc(var(--gap, 0px) / 2)'
 }
 
 export function SpannedFrame<
@@ -276,7 +276,7 @@ export function SpannedFrame({
         '--height': height,
         ...SPANNED_FRAME_STYLE,
         ...style
-      } as CSSProperties}
+      }}
       {...props}
     >
       <div

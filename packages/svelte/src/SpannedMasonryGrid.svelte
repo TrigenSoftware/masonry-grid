@@ -34,7 +34,6 @@
   }
 
   const DEFAULT_SPAN_PRECISION = 10
-
   let {
     as = 'div',
     innerStyle,
@@ -45,9 +44,19 @@
     children,
     ...props
   }: Props = $props()
-
   let containerStyle = $derived.by(() => {
-    let styles = `--frame-width: ${formatUnit(frameWidth)}; --gap: ${formatUnit(gap)}; --precision: ${precision};`
+    let styles = ''
+
+    // An empty custom property is not a missing one: `var(--gap, 0px)` would not fall back
+    if (frameWidth !== undefined) {
+      styles += `--frame-width: ${formatUnit(frameWidth)};`
+    }
+
+    if (gap !== undefined) {
+      styles += `--gap: ${formatUnit(gap)};`
+    }
+
+    styles += `--precision: ${precision};`
 
     if (style) {
       styles += style
@@ -55,9 +64,8 @@
 
     return styles
   })
-
   let innerContainerStyle = $derived.by(() => {
-    let styles = 'display: grid; clip-path: margin-box; margin: calc(-1 * var(--gap, 0) / 2); grid-template-columns: repeat(auto-fill, minmax(var(--frame-width), 1fr));'
+    let styles = 'display: grid; clip-path: margin-box; margin: calc(-1 * var(--gap, 0px) / 2); grid-template-columns: repeat(auto-fill, minmax(var(--frame-width), 1fr));'
 
     if (innerStyle) {
       styles += innerStyle

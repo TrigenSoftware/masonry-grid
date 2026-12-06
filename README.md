@@ -33,6 +33,7 @@ _Read the docs and explore examples at [masonry-grid.js.org](https://masonry-gri
 | [`@masonry-grid/preact`](packages/preact#readme) | [![NPM version][preact-npm]][preact-npm-url] | [![Bundle size][preact-size]][preact-size-url] |
 | [`@masonry-grid/svelte`](packages/svelte#readme) | [![NPM version][svelte-npm]][svelte-npm-url] | [![Bundle size][svelte-size]][svelte-size-url] |
 | [`@masonry-grid/solid-js`](packages/solid-js#readme) | [![NPM version][solid-js-npm]][solid-js-npm-url] | [![Bundle size][solid-js-size]][solid-js-size-url] |
+| [`@masonry-grid/nanoviews`](packages/nanoviews#readme) | [![NPM version][nanoviews-npm]][nanoviews-npm-url] | [![Bundle size][nanoviews-size]][nanoviews-size-url] |
 
 <!-- vanilla -->
 
@@ -73,3 +74,11 @@ _Read the docs and explore examples at [masonry-grid.js.org](https://masonry-gri
 
 [solid-js-size]: https://deno.bundlejs.com/badge?q=%40masonry-grid%2Fsolid-js
 [solid-js-size-url]: https://bundlejs.com/?q=%40masonry-grid%2Fsolid-js
+
+<!-- nanoviews -->
+
+[nanoviews-npm]: https://img.shields.io/npm/v/%40masonry-grid%2Fnanoviews.svg
+[nanoviews-npm-url]: https://www.npmjs.com/package/@masonry-grid/nanoviews
+
+[nanoviews-size]: https://deno.bundlejs.com/badge?q=%40masonry-grid%2Fnanoviews
+[nanoviews-size-url]: https://bundlejs.com/?q=%40masonry-grid%2Fnanoviews

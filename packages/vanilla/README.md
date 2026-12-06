@@ -74,7 +74,7 @@ _Read the docs and explore examples at [masonry-grid.js.org](https://masonry-gri
   </div>
 </div>
 <script type="module">
-import { BalancedMasonryGrid as MasonryGrid } from 'https://cdn.skypack.dev/@masonry-grid/vanilla'
+import { BalancedMasonryGrid as MasonryGrid } from 'https://esm.sh/@masonry-grid/vanilla@1'
 
 new MasonryGrid(document.querySelector('.masonry'))
 </script>

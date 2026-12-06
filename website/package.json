@@ -15,23 +15,26 @@
     "url": "https://github.com/TrigenSoftware/masonry-grid/issues"
   },
   "scripts": {
-    "clear": "del ./.astro ./dist",
+    "clear": "del ./.astro ./dist ./public/sandboxes",
     "dev": "astro dev",
-    "build:sandboxes": "cd ../sandboxes && pnpm build && cd ../website && node sandboxes.js",
-    "build": "run build:sandboxes [ astro check ] [ astro build ]",
+    "sandboxes": "node sandboxes.js",
+    "build": "run sandboxes [ astro check ] [ astro build ]",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "eslint --flag v10_config_lookup_from_file"
+    "lint": "oxlint"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.4",
-    "@astrojs/starlight": "^0.36.0",
-    "astro": "^5.0.0",
-    "astro-vtbot": "^2.1.9",
-    "sharp": "^0.34.0",
-    "starlight-llms-txt": "^0.6.0"
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/starlight": "^0.43.2",
+    "@fontsource/inter": "^5.3.0",
+    "astro": "^7.4.14",
+    "astro-og-canvas": "^0.13.3",
+    "astro-vtbot": "^3.1.0",
+    "canvaskit-wasm": "^0.42.0",
+    "sharp": "^0.35.6",
+    "starlight-llms-txt": "^0.12.0"
   },
   "devDependencies": {
-    "typescript": "^5.3.3"
+    "typescript": "^6.0.3"
   }
 }

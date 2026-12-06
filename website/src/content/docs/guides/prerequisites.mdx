@@ -1,6 +1,9 @@
 ---
 title: Prerequisites
-description: Prerequisites for using Masonry Grid
+description: 'What a masonry grid needs without a framework package: a CSS Grid container and frames that keep the aspect ratio set by --width and --height.'
+head:
+  - tag: title
+    content: 'Prerequisites: container and frame styles ⭐️ Masonry Grid'
 sidebar:
   order: 1
 ---
@@ -55,7 +58,7 @@ The container must be CSS Grid and each item must have `--width` and `--height` 
   </div>
 </div>
 <script type="module">
-import { BalancedMasonryGrid } from 'https://cdn.skypack.dev/@masonry-grid/vanilla'
+import { BalancedMasonryGrid } from 'https://esm.sh/@masonry-grid/vanilla@1'
 
 new BalancedMasonryGrid(document.querySelector('.masonry'))
 </script>

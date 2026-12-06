@@ -1,7 +1,10 @@
-import type {
-  ComponentPropsWithRef,
-  CSSProperties,
-  JSX
+import {
+  type JSX,
+  type ComponentPropsWithRef,
+  type CSSProperties,
+  type Ref,
+  type RefCallback,
+  useCallback
 } from 'react'
 import {
   RegularMasonryGrid as VanillaRegularMasonryGrid,
@@ -14,6 +17,19 @@ import {
 import { formatUnit } from './utils.js'
 
 export { useMasonryGrid }
+
+function applyRef<T>(ref: Ref<T> | undefined, node: T | null) {
+  if (typeof ref === 'function') {
+    // React 19 callback refs may return a cleanup function: pass it through.
+    return ref(node)
+  }
+
+  if (ref) {
+    ref.current = node
+  }
+
+  return undefined
+}
 
 type ElementType = keyof JSX.IntrinsicElements
 
@@ -75,18 +91,18 @@ function BaseMasonryGrid({
     type,
     disabled
   })
+  const refCallback = useCallback<RefCallback<HTMLDivElement>>(
+    (node) => {
+      containerRef.current = node
 
-  if (ref) {
-    if (typeof ref === 'function') {
-      ref(containerRef.current)
-    } else {
-      ref.current = containerRef.current
-    }
-  }
+      return applyRef(ref, node)
+    },
+    [containerRef, ref]
+  )
 
   return (
     <As
-      ref={containerRef}
+      ref={refCallback}
       style={getContainerStyle(style, frameWidth, gap)}
       {...props}
     />
@@ -157,7 +173,7 @@ export function Frame({
       style={{
         '--width': width,
         '--height': height,
-        'aspectRatio': 'var(--width) / var(--height)',
+        aspectRatio: 'var(--width) / var(--height)',
         ...style
       } as CSSProperties}
       {...props}
@@ -191,7 +207,7 @@ const DEFAULT_SPAN_PRECISION = 10
 const SPANNED_INNER_STYLE = {
   display: 'grid',
   clipPath: 'margin-box',
-  margin: 'calc(-1 * var(--gap, 0) / 2)',
+  margin: 'calc(-1 * var(--gap, 0px) / 2)',
   gridTemplateColumns: 'repeat(auto-fill, minmax(var(--frame-width), 1fr))'
 }
 
@@ -214,6 +230,7 @@ export function SpannedMasonryGrid({
 }: SpannedMasonryGridProps & AsElementProps<'div'>) {
   return (
     <As
+      ref={ref}
       style={{
         '--frame-width': formatUnit(frameWidth),
         '--gap': formatUnit(gap),
@@ -250,7 +267,7 @@ const SPANNED_FRAME_STYLE: CSSProperties = {
 }
 const SPANNED_FRAME_INNER_STYLE: CSSProperties = {
   position: 'absolute',
-  inset: 'calc(var(--gap, 0) / 2)'
+  inset: 'calc(var(--gap, 0px) / 2)'
 }
 
 export function SpannedFrame<

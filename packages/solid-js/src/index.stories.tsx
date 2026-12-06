@@ -1,4 +1,7 @@
-import type { Meta, StoryObj } from 'storybook-solidjs-vite'
+import type {
+  Meta,
+  StoryObj
+} from 'storybook-solidjs-vite'
 import { For } from 'solid-js'
 import {
   type AspectRatio,
@@ -77,12 +80,12 @@ function createItems(itemsCount: number) {
       height: aspectRatio[1],
       style: {
         'background-color': backgroundColor,
-        'display': 'flex',
+        display: 'flex',
         'align-items': 'center',
         'justify-content': 'center',
         'font-size': '14px',
         'font-weight': 'bold',
-        'color': 'rgba(0, 0, 0, 0.5)'
+        color: 'rgba(0, 0, 0, 0.5)'
       }
     })
   }
@@ -167,12 +170,12 @@ function createSpannedItems(itemsCount: number) {
       height: aspectRatio[1],
       innerStyle: {
         'background-color': backgroundColor,
-        'display': 'flex',
+        display: 'flex',
         'align-items': 'center',
         'justify-content': 'center',
         'font-size': '14px',
         'font-weight': 'bold',
-        'color': 'rgba(0, 0, 0, 0.5)'
+        color: 'rgba(0, 0, 0, 0.5)'
       }
     })
   }

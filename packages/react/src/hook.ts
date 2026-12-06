@@ -1,19 +1,19 @@
+import type { BaseMasonryGrid } from '@masonry-grid/vanilla'
 import {
   useLayoutEffect,
   useRef
 } from 'react'
-import type { BaseMasonryGrid } from '@masonry-grid/vanilla'
 
-export interface MansoryGridConstructor {
-  new (container: HTMLElement): BaseMasonryGrid
+export interface MasonryGridConstructor {
   prototype: BaseMasonryGrid
+  new (container: HTMLElement): BaseMasonryGrid
 }
 
 export interface MasonryGridHookProps {
   /**
    * The MasonryGrid constructor to use.
    */
-  type: MansoryGridConstructor
+  type: MasonryGridConstructor
   /**
    * If true, the MasonryGrid will not be initialized.
    */

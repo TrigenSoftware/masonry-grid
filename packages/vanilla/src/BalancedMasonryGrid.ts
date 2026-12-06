@@ -1,4 +1,7 @@
-import { BaseMasonryGrid, type FramePosition } from './BaseMasonryGrid.js'
+import {
+  type FramePosition,
+  BaseMasonryGrid
+} from './BaseMasonryGrid.js'
 
 export class BalancedMasonryGrid extends BaseMasonryGrid {
   protected bufferA: FramePosition[] = []
@@ -30,7 +33,7 @@ export class BalancedMasonryGrid extends BaseMasonryGrid {
     bufferA.sort((a, b) => b.virtualBottom - a.virtualBottom)
     bufferB.sort((a, b) => a.height - b.height)
 
-    for (let i = 0, j = start, vi = 0; j <= end; i++, j++) {
+    for (let i = 0, j = start, vi: number; j <= end; i++, j++) {
       vi = bufferA[i].virtualIndex + columnsCount
       positions[vi] = bufferB[i]
       bufferB[i].virtualIndex = vi
@@ -164,7 +167,6 @@ export class BalancedMasonryGrid extends BaseMasonryGrid {
           }
         } else if (i < columnsCount) {
           // Reset first row frames.
-          frame.style.order = String(i)
           frame.style.removeProperty('transform')
           frame.style.removeProperty('order')
           // Calculate the real bottom position of the row.

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { MasonryGrid, Frame } from '@masonry-grid/svelte'
+  import { RegularMasonryGrid, Frame } from '@masonry-grid/svelte'
   import Controls from './Controls.svelte'
   import { createItems } from './utils'
 
@@ -21,7 +21,7 @@
     bind:containerWidth
   />
 
-  <MasonryGrid
+  <RegularMasonryGrid
     class="container"
     {gap}
     {frameWidth}
@@ -37,5 +37,5 @@
         {i + 1}
       </Frame>
     {/each}
-  </MasonryGrid>
+  </RegularMasonryGrid>
 </div>

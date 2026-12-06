@@ -6,11 +6,11 @@
   },
   "dependencies": {
     "@masonry-grid/preact": "^1.1.1",
-    "preact": "^10.26.1"
+    "preact": "^10.29.8"
   },
   "devDependencies": {
-    "@preact/preset-vite": "^2.9.3",
-    "typescript": "^5.3.3",
-    "vite": "^7.0.0"
+    "@preact/preset-vite": "^2.10.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
   }
 }

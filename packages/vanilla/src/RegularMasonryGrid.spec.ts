@@ -13,7 +13,7 @@ import {
   createRandomFrames
 } from '../test/utils.mock.js'
 
-describe('@masonry-grid/vanilla', () => {
+describe('vanilla', () => {
   describe('RegularMasonryGrid', () => {
     let container: HTMLElement
     let grid: RegularMasonryGrid
@@ -67,10 +67,10 @@ describe('@masonry-grid/vanilla', () => {
         container.style.width = '800px'
 
         const frames = createFrames([
-          /* eslint-disable */
+          /* oxlint-disable stylistic-js/array-element-newline */
           [1, 2], [2, 1], [1, 1],
           [1, 1], [1, 2], [1, 1]
-          /* eslint-enable */
+          /* oxlint-enable stylistic-js/array-element-newline */
         ])
 
         container.append(...frames)
@@ -101,6 +101,55 @@ describe('@masonry-grid/vanilla', () => {
         expect(frames[0].style.transform).toBe('')
         expect(frames[1].style.transform).toBe('')
         expect(frames[2].style.transform).toBe('')
+      })
+
+      it('should count columns with the column gap', async () => {
+        grid = new RegularMasonryGrid(container)
+
+        // 3 columns with the column gap, 4 columns without it
+        container.style.width = '400px'
+        container.style.gridTemplateColumns = 'repeat(auto-fill, minmax(100px, 1fr))'
+        container.style.gap = '0 30px'
+
+        const frames = createFrames([
+          /* oxlint-disable stylistic-js/array-element-newline */
+          [1, 2], [1, 1], [1, 1],
+          [1, 1], [1, 1], [1, 1]
+          /* oxlint-enable stylistic-js/array-element-newline */
+        ])
+
+        container.append(...frames)
+
+        await waitForLayout()
+
+        expect(frames[3].style.transform).toBe('')
+        expect(frames[4].style.transform).toBe('translateY(-100%)')
+        expect(frames[5].style.transform).toBe('translateY(-100%)')
+        expect(parseFloat(container.style.height)).toBeCloseTo(340, 0)
+      })
+
+      it('should lay out frames without a gap', async () => {
+        grid = new RegularMasonryGrid(container)
+
+        // The computed gap is `normal`, which counts as zero: 4 columns
+        container.style.width = '400px'
+        container.style.gridTemplateColumns = 'repeat(auto-fill, minmax(100px, 1fr))'
+        container.style.removeProperty('gap')
+
+        const frames = createFrames([
+          /* oxlint-disable stylistic-js/array-element-newline */
+          [1, 2], [1, 1], [1, 1], [1, 1],
+          [1, 1], [1, 1], [1, 1], [1, 1]
+          /* oxlint-enable stylistic-js/array-element-newline */
+        ])
+
+        container.append(...frames)
+
+        await waitForLayout()
+
+        expect(frames[4].style.transform).toBe('')
+        expect(frames[5].style.transform).toBe('translateY(-100%)')
+        expect(parseFloat(container.style.height)).toBeCloseTo(300, 0)
       })
     })
 

@@ -4,6 +4,6 @@
     "build": "rm -rf dist && mkdir dist && cp index.html dist/"
   },
   "devDependencies": {
-    "serve": "^14.2.4"
+    "serve": "^14.2.8"
   }
 }

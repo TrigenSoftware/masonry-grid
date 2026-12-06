@@ -1,5 +1,5 @@
 <script lang='ts' module>
-  import { defineMeta } from '@storybook/addon-svelte-csf'
+  import { defineMeta } from '@storybook/svelte-vite'
   import {
     type AspectRatio,
     getRandomAspectRatio,
@@ -65,7 +65,7 @@
         description: 'Span precision for the grid'
       }
     }
-  });
+  })
 
   function createItems(count: number) {
     let aspectRatio: AspectRatio

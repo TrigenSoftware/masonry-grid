@@ -1,5 +1,7 @@
+import { isAbsolute } from 'node:path'
 import { defineConfig } from 'vite'
 import { configDefaults } from 'vitest/config'
+import { playwright } from '@vitest/browser-playwright'
 import solid from 'vite-plugin-solid'
 
 export default defineConfig({
@@ -12,12 +14,8 @@ export default defineConfig({
         index: './src/index.tsx'
       }
     },
-    rollupOptions: {
-      external: [
-        'solid-js',
-        'solid-js/web',
-        '@masonry-grid/vanilla'
-      ]
+    rolldownOptions: {
+      external: id => !id.startsWith('.') && !isAbsolute(id)
     },
     sourcemap: true,
     emptyOutDir: false
@@ -26,7 +24,7 @@ export default defineConfig({
     setupFiles: './test/setup.ts',
     browser: {
       enabled: true,
-      provider: 'playwright',
+      provider: playwright(),
       headless: true,
       screenshotFailures: true,
       screenshotDirectory: './__screenshots__',
@@ -44,7 +42,8 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['lcovonly', 'text'],
-      include: ['src/**/*']
+      include: ['src/**/*'],
+      exclude: ['**/*.stories.*', '**/*.spec.*']
     }
   }
 })

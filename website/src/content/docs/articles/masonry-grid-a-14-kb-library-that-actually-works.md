@@ -4,14 +4,8 @@ description: A modern, lightweight solution for Pinterest-style masonry layouts 
 sidebar:
   hidden: true
 head:
-  - tag: meta
-    attrs:
-      property: og:image
-      content: https://dev-to-uploads.s3.amazonaws.com/uploads/articles/frc1qxx2g8gzaaw3iv5m.png
-  - tag: meta
-    attrs:
-      name: twitter:image:src
-      content: https://dev-to-uploads.s3.amazonaws.com/uploads/articles/frc1qxx2g8gzaaw3iv5m.png
+  - tag: title
+    content: 'Masonry Grid: A 1.4 kB Library That Actually Works'
 ---
 
 You know that satisfying Pinterest-style grid where images of different sizes fit together like a perfect puzzle? It's a common UI pattern, but implementing it properly has always been surprisingly tricky.

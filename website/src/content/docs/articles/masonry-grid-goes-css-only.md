@@ -4,14 +4,8 @@ description: A new experimental approach to masonry layouts using CSS Grid's gri
 sidebar:
   hidden: true
 head:
-  - tag: meta
-    attrs:
-      property: og:image
-      content: https://dev-to-uploads.s3.amazonaws.com/uploads/articles/frc1qxx2g8gzaaw3iv5m.png
-  - tag: meta
-    attrs:
-      name: twitter:image:src
-      content: https://dev-to-uploads.s3.amazonaws.com/uploads/articles/frc1qxx2g8gzaaw3iv5m.png
+  - tag: title
+    content: 'Masonry Grid Goes CSS-Only: An Experimental Approach'
 ---
 
 I recently published an [article](https://masonry-grid.js.org/articles/masonry-grid-a-14-kb-library-that-actually-works/) about Masonry Grid, and here I am again with another post. What happened?
