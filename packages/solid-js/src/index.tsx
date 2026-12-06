@@ -77,6 +77,7 @@ function BaseMasonryGrid(
     as: 'div' as const
   }, props)
   const [local, others] = splitProps(merged, [
+    'ref',
     'as',
     'type',
     'disabled',
@@ -84,7 +85,15 @@ function BaseMasonryGrid(
     'gap',
     'style'
   ])
-  const containerRef = useMasonryGrid(local)
+  const setContainer = useMasonryGrid(local)
+  const containerRef = (element: HTMLDivElement) => {
+    setContainer(element)
+
+    // Solid compiles the `ref` prop to a callback
+    if (typeof local.ref === 'function') {
+      local.ref(element)
+    }
+  }
 
   return (
     <Dynamic

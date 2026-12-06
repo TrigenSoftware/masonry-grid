@@ -3,7 +3,7 @@
     "name": "All publics",
     "path": "dist/index.js",
     "import": "*",
-    "limit": "2.35 kB"
+    "limit": "2.4 kB"
   },
   {
     "name": "BalancedMasonryGrid",
