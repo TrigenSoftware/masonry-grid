@@ -19,12 +19,12 @@
     "node": ">=16"
   },
   "scripts": {
-    "clear": "pnpm -r --parallel clear",
-    "build": "pnpm -r --parallel --filter \\!website build",
-    "lint": "pnpm -r --parallel --filter \\!website --if-present lint",
-    "test:unit": "pnpm -r --parallel --if-present test:unit",
-    "test:size": "pnpm -r --parallel --if-present test:size",
-    "test:types": "pnpm -r --parallel --if-present test:types",
+    "clear": "pnpm -r --no-sort --filter './packages/*' clear",
+    "build": "pnpm -r --no-sort --filter './packages/*' build",
+    "lint": "pnpm -r --no-sort --if-present --filter './packages/*' lint",
+    "test:unit": "pnpm -r --no-sort --if-present --filter './packages/*' test:unit",
+    "test:size": "pnpm -r --no-sort --if-present --filter './packages/*' test:size",
+    "test:types": "pnpm -r --no-sort --if-present --filter './packages/*' test:types",
     "test": "run -p lint test:unit test:types",
     "docs:dev": "pnpm --filter website dev",
     "docs:build": "pnpm --filter website build",
