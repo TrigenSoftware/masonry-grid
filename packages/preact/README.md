@@ -23,7 +23,7 @@
 [coverage]: https://img.shields.io/codecov/c/github/TrigenSoftware/masonry-grid.svg
 [coverage-url]: https://app.codecov.io/gh/TrigenSoftware/masonry-grid
 
-A fast, lightweight, and responsive masonry grid layout library for Preact.
+A fast, lightweight, and responsive masonry grid layout library for Preact 11.
 
 - 🪶 **Lightweight**. ~1.7 kB (minified and brotlied). Zero dependencies except Preact.
 - ⚡ **Fast**. Built on top of [@masonry-grid/vanilla](../vanilla) with optimized reflow algorithms.

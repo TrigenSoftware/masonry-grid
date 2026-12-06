@@ -1,8 +1,11 @@
 import type {
   JSX,
   ComponentProps,
-  CSSProperties
+  CSSProperties,
+  Ref,
+  RefCallback
 } from 'preact'
+import { useCallback } from 'preact/hooks'
 import {
   RegularMasonryGrid as VanillaRegularMasonryGrid,
   BalancedMasonryGrid as VanillaBalancedMasonryGrid
@@ -14,6 +17,19 @@ import {
 import { formatUnit } from './utils.js'
 
 export { useMasonryGrid }
+
+function applyRef<T>(ref: Ref<T> | undefined, node: T | null) {
+  if (typeof ref === 'function') {
+    // Preact 11 callback refs may return a cleanup function: pass it through.
+    return ref(node)
+  }
+
+  if (ref) {
+    ref.current = node
+  }
+
+  return undefined
+}
 
 type ElementType = keyof JSX.IntrinsicElements
 
@@ -76,18 +92,18 @@ function BaseMasonryGrid({
     type,
     disabled
   })
+  const refCallback = useCallback<RefCallback<HTMLDivElement>>(
+    (node) => {
+      containerRef.current = node
 
-  if (ref) {
-    if (typeof ref === 'function') {
-      ref(containerRef.current)
-    } else {
-      ref.current = containerRef.current
-    }
-  }
+      return applyRef(ref, node)
+    },
+    [containerRef, ref]
+  )
 
   return (
     <As
-      ref={containerRef}
+      ref={refCallback}
       style={getContainerStyle(style, frameWidth, gap)}
       {...props}
     />
@@ -215,6 +231,7 @@ export function SpannedMasonryGrid({
 }: SpannedMasonryGridProps & AsElementProps<'div'>) {
   return (
     <As
+      ref={ref}
       style={{
         '--frame-width': formatUnit(frameWidth),
         '--gap': formatUnit(gap),

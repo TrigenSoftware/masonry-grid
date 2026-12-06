@@ -2,8 +2,10 @@ import {
   describe,
   it,
   expect,
+  vi,
   afterEach
 } from 'vitest'
+import { createRef } from 'preact'
 import {
   render,
   cleanup
@@ -129,6 +131,43 @@ describe('preact', () => {
 
       expect(gridElement.style.gap).toBe('2rem')
     })
+
+    it('should init the masonry grid on the container element', () => {
+      const { container } = render(
+        <RegularMasonryGrid>
+          <Frame
+            width={1}
+            height={1}
+          />
+        </RegularMasonryGrid>
+      )
+      const gridElement = container.firstElementChild as HTMLDivElement
+
+      // The grid appends a marker element to measure the frame width
+      expect(gridElement.children.length).toBe(2)
+    })
+
+    it('should pass the ref object to the container element', () => {
+      const ref = createRef<HTMLDivElement>()
+      const { container } = render(
+        <RegularMasonryGrid ref={ref}/>
+      )
+
+      expect(ref.current).toBe(container.firstElementChild)
+    })
+
+    it('should call the callback ref with the container element', () => {
+      const ref = vi.fn()
+      const { container, unmount } = render(
+        <RegularMasonryGrid ref={ref}/>
+      )
+
+      expect(ref).toHaveBeenLastCalledWith(container.firstElementChild)
+
+      unmount()
+
+      expect(ref).toHaveBeenLastCalledWith(null)
+    })
   })
 
   describe('Frame', () => {
@@ -252,6 +291,18 @@ describe('preact', () => {
         frameInnerStyle.bottom,
         frameInnerStyle.left
       ]).toEqual(['0px', '0px', '0px', '0px'])
+    })
+
+    it('should pass the ref to the outer element', () => {
+      const ref = createRef<HTMLElement>()
+      const { container } = render(
+        <SpannedMasonryGrid
+          ref={ref}
+          as='section'
+        />
+      )
+
+      expect(ref.current).toBe(container.querySelector('section'))
     })
   })
 
