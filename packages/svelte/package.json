@@ -74,7 +74,7 @@
     "@masonry-grid/vanilla": "workspace:^"
   },
   "devDependencies": {
-    "@storybook/svelte-vite": "11.0.2",
+    "@storybook/svelte-vite": "11.0.5",
     "@sveltejs/package": "^3.0.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@testing-library/dom": "^10.4.2",
@@ -85,7 +85,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "playwright": "^1.65.2",
     "size-limit": "^14.3.0",
-    "storybook": "11.0.2",
+    "storybook": "11.0.5",
     "svelte": "^5.60.2",
     "typescript": "^6.0.3",
     "vite": "^8.4.1",
