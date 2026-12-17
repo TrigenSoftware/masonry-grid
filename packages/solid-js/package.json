@@ -88,7 +88,7 @@
     "solid-js": "^1.9.20",
     "storybook": "^11.0.2",
     "storybook-solidjs-vite": "^11.0.1",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.0",
     "vite": "^8.4.1",
     "vite-plugin-solid": "^2.11.17",
     "vitest": "^5.1.2"
