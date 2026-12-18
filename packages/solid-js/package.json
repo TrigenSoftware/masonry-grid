@@ -69,7 +69,7 @@
     "storybook": "storybook dev -p 6006 --no-open"
   },
   "peerDependencies": {
-    "solid-js": "^1.8.0"
+    "solid-js": "^2.0.0"
   },
   "dependencies": {
     "@masonry-grid/vanilla": "workspace:^"
@@ -85,7 +85,7 @@
     "jsdom": "^31.0.1",
     "playwright": "^1.65.2",
     "size-limit": "^14.3.0",
-    "solid-js": "^1.9.20",
+    "solid-js": "^2.0.0",
     "storybook": "^11.0.2",
     "storybook-solidjs-vite": "^11.0.1",
     "typescript": "^6.0.3",
