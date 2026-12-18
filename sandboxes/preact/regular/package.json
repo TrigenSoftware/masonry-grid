@@ -6,7 +6,7 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@masonry-grid/preact": "^1.1.1",
+    "@masonry-grid/preact": "^2.0.0",
     "preact": "^11.3.0"
   },
   "devDependencies": {
