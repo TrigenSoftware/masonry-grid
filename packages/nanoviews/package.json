@@ -72,7 +72,7 @@
     "@masonry-grid/vanilla": "workspace:^"
   },
   "devDependencies": {
-    "@nanoviews/testing-library": "^1.2.0",
+    "@nanoviews/testing-library": "^2.0.0",
     "@size-limit/preset-small-lib": "^14.3.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
